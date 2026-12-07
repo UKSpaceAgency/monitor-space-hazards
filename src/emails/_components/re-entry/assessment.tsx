@@ -10,16 +10,19 @@ type ReentryAssessmentProps = {
   shortId: string;
   executiveSummary?: string | null;
   noLocations: boolean;
+  noImpact: boolean;
 };
 
-export const ReentryAssessment = ({ shortId, executiveSummary, noLocations }: ReentryAssessmentProps) => {
+export const ReentryAssessment = ({ shortId, executiveSummary, noLocations, noImpact }: ReentryAssessmentProps) => {
   const t = createEmailTranslator({ namespace: 'Emails.Reentry_alert.Assessment' });
   const tLocations = createEmailTranslator({ namespace: 'Emails.Reentry_alert.Location_risk' });
+  const tPotentialImpact = createEmailTranslator({ namespace: 'Emails.Reentry_alert.Potential_impact' });
 
   return (
     <Section title={t('title')}>
       {executiveSummary && <Markdown>{executiveSummary}</Markdown>}
       {noLocations && <Text>{tLocations('no_individual_locations')}</Text>}
+      {noImpact && <Text>{tPotentialImpact('no_impact')}</Text>}
       <Text>
         Sign in to view analysis and additional information:
         {' '}
