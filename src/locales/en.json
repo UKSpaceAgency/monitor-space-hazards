@@ -2413,6 +2413,9 @@
     "Reentry_alert": {
       "title": "{risk} Risk Uncontrolled Re-Entry Alert - Report {reportNumber}",
       "title_closed": "Re-entry Close Down - Report {reportNumber}",
+      "heading_alert": "Uncontrolled Re-Entry Alert: {objectName}",
+      "heading_warning": "Uncontrolled Re-Entry Warning: {objectName}",
+      "heading_confirmed": "Re-Entry Confirmed: {objectName}",
       "risk_probabilities_title": "UK Risk Probabilities",
       "event_summary_title": "Event Summary",
       "regions_at_risk_title": "Regions at Risk",
@@ -2423,6 +2426,7 @@
       "banner": "Uncontrolled Re-Entry Warning - Level {level}",
       "guidance_on_response_title": "Guidance on Response",
       "other_regions_at_risk_title": "Other Regions At Risk",
+      "reentry_window_help": "Overflight times indicate the approximate time the re-entering object's orbital path passes over, or in close proximity to, the UK, Overseas Territories and Crown Dependencies, UK NAVAREA and UK Flight Information Regions. They are the approximate time(s) at which UK interests could be potentially at risk from the re-entry.",
       "utc_note": "* Coordinated Universal Time (UTC) is 1 hour behind British Summer Time (BST) and the same as Greenwich Mean Time (GMT).",
       "Regions_at_risk": {
         "title": "Regions at Risk (Re-entry Over)",

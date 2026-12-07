@@ -18,8 +18,9 @@ import { ReentryRegionsAtRisk } from './_components/re-entry/regions-at-risk';
 import { ReentryUnderstandingThisReport } from './_components/re-entry/understanding-this-report';
 import { Section } from './_components/section';
 import { Subheader } from './_components/subheader';
+import { Text } from './_components/text';
 import type { ReentryLocationAtRisk } from './_utils/reentry-locations';
-import { createEmailTranslator, objectTypeIndex } from './_utils/utils';
+import { createEmailTranslator } from './_utils/utils';
 
 type ReEntryEmailProps = {
   event: TypeReentryEventOut;
@@ -46,10 +47,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
   const t = createEmailTranslator({ namespace: 'Emails' });
 
   const objectName = report.object_name ?? event.object_name ?? '';
-  const objectType = report.object_type ?? event.object_type;
-  const objectTypeLabel = objectType
-    ? objectTypeIndex[objectType as keyof typeof objectTypeIndex] ?? objectType
-    : '';
+  const headingKey = level === 2 ? 'Reentry_alert.heading_warning' : 'Reentry_alert.heading_alert';
 
   const risk = getReentryFragmentsRisk({
     fragmentsRisk: event.highest_impact?.highest_risk,
@@ -60,7 +58,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
-      title={`${objectTypeLabel} ${objectName}`.trim()}
+      title={t(headingKey, { objectName })}
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >
@@ -80,6 +78,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
           decayEpoch={report.decay_epoch ?? event.decay_epoch}
           uncertaintyWindow={report.uncertainty_window ?? event.uncertainty_window}
         />
+        <Text className="italic mb-0 mt-4">{t('Reentry_alert.reentry_window_help')}</Text>
       </EmailSection>
       <Section title={t('Reentry_alert.additional_object_information_title')}>
         <ReentryObjectInformation event={event} report={report} withFullDetails withSurvivability />
