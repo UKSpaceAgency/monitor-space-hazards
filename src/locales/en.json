@@ -2241,7 +2241,7 @@
     "Send_alert": {
       "title": "Send to additional recipients",
       "content": "<p>This page shows you the current distribution status of the {type} and allows you to manually distribute the event to additional recipients.</p><p>If it is not already, you can choose to make the event a Level 2 Warning {type}. You are also able to manually select individual emails to send the event to.</p>",
-      "review_button": "Review",
+      "review_button": "Review selection",
       "Distribution_status": {
         "title": "Current distribution status",
         "using_distribution_lists": "Using distribution lists",
@@ -2251,6 +2251,12 @@
         "priority_alert": "Level 2 (Warning) {type} distribution list",
         "using_individual_emails": "Using individual emails",
         "individually_selected_recipients": "Individually selected recipients",
+        "send_with_level_1_comments": "Send with Level 1 (alert) comments",
+        "send_with_level_2_comments": "Send with Level 2 (warning) comments",
+        "send_with_default_comments": "Send with default comments",
+        "sent_with_level_1_information": "Sent with level 1 (alert) information",
+        "sent_with_level_2_information": "Sent with level 2 (warning) information",
+        "sent_with_default_information": "Sent with default information",
         "sent_to_distribution_list": "Sent to distribution list",
         "not_sent_to_distribution_list": "Not sent to distribution list"
       },
@@ -2258,7 +2264,10 @@
         "title": "Choose who to message",
         "hint": "Select all that apply. <link>View distribution list</link>.",
         "individually_selected_recipients_hint": "If you wish to send the alert/warning to individual recipients not currently receiving communications, you can do so here.",
-        "individually_selected_recipients_label": "Provide individual email addresses to receive communications about this event in the box below. Separate each email address with a semi-colon."
+        "individually_selected_recipients_label": "Provide individual email addresses to receive communications about this event in the box below. Separate each email address with a semi-colon.",
+        "level_1_recipients_label": "Provide individual email addresses to receive communications containing Level 1 (alert) comments. Separate each email address with a semi-colon.",
+        "level_2_recipients_label": "Provide individual email addresses to receive communications containing Level 2 (warning) comments. Separate each email address with a semi-colon.",
+        "default_recipients_label": "Provide individual email addresses to receive communications containing default comments. Separate each email address with a semi-colon."
       },
       "Review": {
         "title": "Review your alert before sending",
@@ -2267,6 +2276,9 @@
         "make_this_standard": "Send to Level 1 (Alert) {type} distribution list:",
         "make_this_uk_satellites_only": "Send to UK-licensed satellites {type} distribution list:",
         "send_alerts_to_selected_users": "Send alert/warning to selected users:",
+        "send_with_level_1_comments": "Send with Level 1 (alert) comments:",
+        "send_with_level_2_comments": "Send with Level 2 (warning) comments:",
+        "send_with_default_comments": "Send with default comments:",
         "change": "Change",
         "send_alerts": "Send alert/warning",
         "return": "Return to review edits page"

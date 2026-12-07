@@ -47,6 +47,8 @@ export default async function ReentryAlertSend({
     isPriority: isPriorityAlertType(alert.alert_type),
     isUkSatellitesOnly: isUkLicensedAlertType(alert.alert_type),
     additionalRecipients: alert.additional_recipients?.join('; ') || '',
+    additionalRecipientsLevel1: alert.additional_recipients_level_1?.join('; ') || '',
+    additionalRecipientsLevel2: alert.additional_recipients_level_2?.join('; ') || '',
   };
 
   return <EventAlertSend type="re-entry" data={defaultValues} content={t.rich('content')} detailsSummary={t('alert_criteria_help.title')} detailsContent={detailsContent} />;

@@ -10,12 +10,18 @@ import { Table, TableBody, TableCell, TableCellHeader, TableRow } from '@/ui/tab
 import { getBackUrl } from '@/utils/Helpers';
 
 import type { EventAlertSearchParams, EventAlertType } from './EventAlertTypes';
+import { parseAdditionalEmails } from './EventAlertTypes';
 
 type EventAlertSendReviewProps = {
   type: EventAlertType;
   shortId: string;
   data: EventAlertSearchParams;
-  action: (id: string, data: { alert_type: any[]; additional_emails: string[] }) => Promise<void>;
+  action: (id: string, data: {
+    alert_type: ('alert' | 'warning' | 'uk-licensed')[];
+    additional_emails: string[];
+    additional_emails_level_1?: string[];
+    additional_emails_level_2?: string[];
+  }) => Promise<void>;
 };
 
 const EventAlertSendReview = ({ type, shortId, data, action }: EventAlertSendReviewProps) => {
@@ -23,6 +29,7 @@ const EventAlertSendReview = ({ type, shortId, data, action }: EventAlertSendRev
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const t = useTranslations('Forms.Send_alert.Review');
+  const isReentry = type === 're-entry';
 
   const prevPageUrl = getBackUrl(pathname, 1, searchParams);
 
@@ -37,7 +44,13 @@ const EventAlertSendReview = ({ type, shortId, data, action }: EventAlertSendRev
 
     action(shortId, {
       alert_type: alertType,
-      additional_emails: data.additionalRecipients ? data.additionalRecipients.split(/[,;]+/).map(r => r.trim()) : [],
+      additional_emails: parseAdditionalEmails(data.additionalRecipients),
+      ...(isReentry
+        ? {
+            additional_emails_level_1: parseAdditionalEmails(data.additionalRecipientsLevel1),
+            additional_emails_level_2: parseAdditionalEmails(data.additionalRecipientsLevel2),
+          }
+        : {}),
     });
   };
 
@@ -60,18 +73,40 @@ const EventAlertSendReview = ({ type, shortId, data, action }: EventAlertSendRev
               <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
             </TableRow>
           )}
-          {type === 're-entry' && (
+          {isReentry && (
             <TableRow>
               <TableCellHeader className="w-1/3">{t('make_this_uk_satellites_only', { type })}</TableCellHeader>
               <TableCell>{data.isUkSatellitesOnly === 'true' ? 'Yes' : 'No'}</TableCell>
               <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
             </TableRow>
           )}
-          <TableRow>
-            <TableCellHeader className="w-1/3">{t('send_alerts_to_selected_users')}</TableCellHeader>
-            <TableCell className="text-ellipsis">{data.additionalRecipients.split(/[,;]+/).join('; ') || '-'}</TableCell>
-            <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
-          </TableRow>
+          {isReentry
+            ? (
+                <>
+                  <TableRow>
+                    <TableCellHeader className="w-1/3">{t('send_with_level_1_comments')}</TableCellHeader>
+                    <TableCell className="text-ellipsis">{parseAdditionalEmails(data.additionalRecipientsLevel1).join('; ') || '-'}</TableCell>
+                    <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCellHeader className="w-1/3">{t('send_with_level_2_comments')}</TableCellHeader>
+                    <TableCell className="text-ellipsis">{parseAdditionalEmails(data.additionalRecipientsLevel2).join('; ') || '-'}</TableCell>
+                    <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCellHeader className="w-1/3">{t('send_with_default_comments')}</TableCellHeader>
+                    <TableCell className="text-ellipsis">{parseAdditionalEmails(data.additionalRecipients).join('; ') || '-'}</TableCell>
+                    <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
+                  </TableRow>
+                </>
+              )
+            : (
+                <TableRow>
+                  <TableCellHeader className="w-1/3">{t('send_alerts_to_selected_users')}</TableCellHeader>
+                  <TableCell className="text-ellipsis">{parseAdditionalEmails(data.additionalRecipients).join('; ') || '-'}</TableCell>
+                  <TableCell className="w-20 text-right"><Link className="govuk-link" href={prevPageUrl}>{t('change')}</Link></TableCell>
+                </TableRow>
+              )}
         </TableBody>
       </Table>
       <p className="govuk-body">{t('hint')}</p>

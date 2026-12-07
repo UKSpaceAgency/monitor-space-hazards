@@ -2618,6 +2618,20 @@ export interface TypePositionUncertainty {
   crosstrack_position_uncertainty: number;
 }
 
+/** ReentryAlertDryRunOut */
+export interface TypeReentryAlertDryRunOut {
+  /** Email Recipients */
+  email_recipients: TypeUserOut[];
+  /** Sms Recipients */
+  sms_recipients: TypeUserOut[];
+  /** Additional Emails */
+  additional_emails: string[];
+  /** Additional Emails Level 1 */
+  additional_emails_level_1: string[];
+  /** Additional Emails Level 2 */
+  additional_emails_level_2: string[];
+}
+
 /** ReentryAlertSettings */
 export interface TypeReentryAlertSettings {
   /**
@@ -2682,6 +2696,16 @@ export interface TypeReentryEventAlertIn {
    * @default []
    */
   additional_emails?: string[];
+  /**
+   * Additional Emails Level 1
+   * @default []
+   */
+  additional_emails_level_1?: string[];
+  /**
+   * Additional Emails Level 2
+   * @default []
+   */
+  additional_emails_level_2?: string[];
 }
 
 /** ReentryEventAlertOut */
@@ -2700,8 +2724,12 @@ export interface TypeReentryEventAlertOut {
   alert_type: TypeAlertType[];
   /** Additional Recipients */
   additional_recipients: string[] | null;
+  /** Additional Recipients Level 1 */
+  additional_recipients_level_1: string[] | null;
+  /** Additional Recipients Level 2 */
+  additional_recipients_level_2: string[] | null;
   /** Email Notification Sending Status */
-  email_notification_sending_status: "scheduled" | "in-progress" | "delivered";
+  email_notification_sending_status: "scheduled" | "in-progress" | "delivered" | "partially_delivered" | "failed";
   /** Sms Notification Sending Status */
   sms_notification_sending_status: "scheduled" | "in-progress" | "delivered";
 }
@@ -2851,7 +2879,7 @@ export interface TypeReentryEventPatch {
   /** Closed Comment */
   closed_comment?: string | null | TypeLevelledComment;
   /** Group Overrides */
-  group_overrides?: Record<string, Record<string, string>> | null;
+  group_overrides?: Record<string, Record<string, string | null>> | null;
 }
 
 /** ReentryEventReportMapDataOut */
@@ -3864,7 +3892,7 @@ export interface TypeUniqueEventOut {
 export interface TypeUniqueEventUpdateTextFieldsIn {
   /**
    * Updated At
-   * @default "2026-11-04T15:53:49.826530"
+   * @default "2026-12-07T01:34:00.760665"
    */
   updated_at?: string | null;
   /** Report Number */
@@ -5203,7 +5231,7 @@ export interface TypeGetStatsMonthlyAnalysesParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5218,7 +5246,7 @@ export interface TypeGetStatsMonthlyAnalysesAggregatedParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5233,7 +5261,7 @@ export interface TypeGetStatsMonthlyUsersParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5248,7 +5276,7 @@ export interface TypeGetStatsMonthlyOrganizationsParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5263,7 +5291,7 @@ export interface TypeGetStatsMonthlyManoeuvrePlotsParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5278,7 +5306,7 @@ export interface TypeGetStatsMonthlyConjunctionEventsParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5293,7 +5321,7 @@ export interface TypeGetStatsMonthlyConjunctionEventsAggregatedParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5308,7 +5336,7 @@ export interface TypeGetStatsMonthlyConjunctionEventsByObjectTypeAggregatedParam
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5325,7 +5353,7 @@ export interface TypeGetStatsMonthlyConjunctionEventsByNoradIdAggregatedParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
@@ -5340,7 +5368,7 @@ export interface TypeGetStatsMonthlyConjunctionEventsByObjectTypeParams {
   /**
    * End Date
    * @format date
-   * @default "2026-12-01"
+   * @default "2027-01-01"
    */
   end_date?: string;
 }
