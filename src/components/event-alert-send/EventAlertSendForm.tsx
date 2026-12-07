@@ -21,6 +21,10 @@ type FormData = {
   isUkSatellitesOnly: boolean;
   additionalRecipients: string;
   haveAdditionalRecipients: boolean;
+  additionalRecipientsLevel1: string;
+  haveAdditionalRecipientsLevel1: boolean;
+  additionalRecipientsLevel2: string;
+  haveAdditionalRecipientsLevel2: boolean;
 };
 
 type EventAlertSendFormProps = {
@@ -34,6 +38,7 @@ const EventAlertSendForm = ({ type, defaultValues }: EventAlertSendFormProps) =>
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const isReentry = type === 're-entry';
 
   const { handleSubmit, register, reset, watch } = useForm<FormData>({
     defaultValues: {
@@ -42,41 +47,71 @@ const EventAlertSendForm = ({ type, defaultValues }: EventAlertSendFormProps) =>
       isUkSatellitesOnly: defaultValues.isUkSatellitesOnly,
       additionalRecipients: defaultValues.additionalRecipients || '',
       haveAdditionalRecipients: !!defaultValues.additionalRecipients?.length,
+      additionalRecipientsLevel1: defaultValues.additionalRecipientsLevel1 || '',
+      haveAdditionalRecipientsLevel1: !!defaultValues.additionalRecipientsLevel1?.length,
+      additionalRecipientsLevel2: defaultValues.additionalRecipientsLevel2 || '',
+      haveAdditionalRecipientsLevel2: !!defaultValues.additionalRecipientsLevel2?.length,
     },
     reValidateMode: 'onSubmit',
   });
 
   const haveAdditionalRecipients = watch('haveAdditionalRecipients');
+  const haveAdditionalRecipientsLevel1 = watch('haveAdditionalRecipientsLevel1');
+  const haveAdditionalRecipientsLevel2 = watch('haveAdditionalRecipientsLevel2');
 
   const onSubmit = async (data: FormData) => {
-    const searchParams = new URLSearchParams();
+    const nextSearchParams = new URLSearchParams();
     if (type !== 'fragmentation') {
-      searchParams.set('isPriority', data.isPriority.toString());
+      nextSearchParams.set('isPriority', data.isPriority.toString());
     }
-    searchParams.set('isStandard', data.isStandard.toString());
-    if (type === 're-entry') {
-      searchParams.set('isUkSatellitesOnly', data.isUkSatellitesOnly.toString());
+    nextSearchParams.set('isStandard', data.isStandard.toString());
+    if (isReentry) {
+      nextSearchParams.set('isUkSatellitesOnly', data.isUkSatellitesOnly.toString());
+      nextSearchParams.set(
+        'additionalRecipientsLevel1',
+        data.haveAdditionalRecipientsLevel1 && data.additionalRecipientsLevel1
+          ? data.additionalRecipientsLevel1.replaceAll(' ', '').split(/[,;]+/).filter(Boolean).join(';')
+          : '',
+      );
+      nextSearchParams.set(
+        'additionalRecipientsLevel2',
+        data.haveAdditionalRecipientsLevel2 && data.additionalRecipientsLevel2
+          ? data.additionalRecipientsLevel2.replaceAll(' ', '').split(/[,;]+/).filter(Boolean).join(';')
+          : '',
+      );
+      nextSearchParams.set(
+        'additionalRecipients',
+        data.haveAdditionalRecipients && data.additionalRecipients
+          ? data.additionalRecipients.replaceAll(' ', '').split(/[,;]+/).filter(Boolean).join(';')
+          : '',
+      );
+    } else {
+      nextSearchParams.set(
+        'additionalRecipients',
+        data.haveAdditionalRecipients && data.additionalRecipients
+          ? data.additionalRecipients.replaceAll(' ', '').split(/[,;]+/).filter(Boolean).toString()
+          : '',
+      );
     }
-    searchParams.set('additionalRecipients', data.haveAdditionalRecipients && data.additionalRecipients ? data.additionalRecipients.replaceAll(' ', '').split(/[,;]+/).toString() : '');
-    router.push(`${pathname}/review?${searchParams.toString()}`);
+    router.push(`${pathname}/review?${nextSearchParams.toString()}`);
   };
 
   useEffect(() => {
     if (searchParams.size > 0) {
-      const defaultValues = Object.fromEntries(searchParams);
+      const values = Object.fromEntries(searchParams);
       reset({
-        isStandard: defaultValues.isStandard === 'true',
-        isPriority: defaultValues.isPriority === 'true',
-        isUkSatellitesOnly: defaultValues.isUkSatellitesOnly === 'true',
-        additionalRecipients: defaultValues.additionalRecipients,
-        haveAdditionalRecipients: !!defaultValues.additionalRecipients?.length,
+        isStandard: values.isStandard === 'true',
+        isPriority: values.isPriority === 'true',
+        isUkSatellitesOnly: values.isUkSatellitesOnly === 'true',
+        additionalRecipients: values.additionalRecipients || '',
+        haveAdditionalRecipients: !!values.additionalRecipients?.length,
+        additionalRecipientsLevel1: values.additionalRecipientsLevel1 || '',
+        haveAdditionalRecipientsLevel1: !!values.additionalRecipientsLevel1?.length,
+        additionalRecipientsLevel2: values.additionalRecipientsLevel2 || '',
+        haveAdditionalRecipientsLevel2: !!values.additionalRecipientsLevel2?.length,
       });
     }
   }, [searchParams, reset]);
-
-  const additionalRecipientsInput = haveAdditionalRecipients
-    ? <TextArea className="mt-4" label={t('Change_distribution.individually_selected_recipients_label')} {...register('additionalRecipients')} />
-    : null;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -87,18 +122,69 @@ const EventAlertSendForm = ({ type, defaultValues }: EventAlertSendFormProps) =>
           link: chunks => <Link className="govuk-link" href="/account/distribution-list">{chunks}</Link>,
         })}
       </p>
+      <h4 className="govuk-heading-s">{t('Distribution_status.using_distribution_lists')}</h4>
       <Checkbox {...register('isStandard')}>{t('Distribution_status.all_alerts', { type })}</Checkbox>
       {type !== 'fragmentation' && <Checkbox {...register('isPriority')}>{t('Distribution_status.priority_alert', { type })}</Checkbox>}
-      {type === 're-entry' && (
+      {isReentry && (
         <Checkbox {...register('isUkSatellitesOnly')}>{t('Distribution_status.alert_for_uk', { type: capitalized(type) })}</Checkbox>
       )}
-      <Checkboxes items={[{
-        ...register('haveAdditionalRecipients'),
-        children: t('Distribution_status.individually_selected_recipients', { type }),
-        hint: t('Change_distribution.individually_selected_recipients_hint'),
-        conditional: additionalRecipientsInput,
-      }]}
-      />
+      <h4 className="govuk-heading-s mt-6">{t('Distribution_status.using_individual_emails')}</h4>
+      {isReentry
+        ? (
+            <Checkboxes items={[
+              {
+                ...register('haveAdditionalRecipientsLevel1'),
+                children: t('Distribution_status.send_with_level_1_comments'),
+                conditional: haveAdditionalRecipientsLevel1
+                  ? (
+                      <TextArea
+                        className="mt-4"
+                        label={t('Change_distribution.level_1_recipients_label')}
+                        {...register('additionalRecipientsLevel1')}
+                      />
+                    )
+                  : null,
+              },
+              {
+                ...register('haveAdditionalRecipientsLevel2'),
+                children: t('Distribution_status.send_with_level_2_comments'),
+                conditional: haveAdditionalRecipientsLevel2
+                  ? (
+                      <TextArea
+                        className="mt-4"
+                        label={t('Change_distribution.level_2_recipients_label')}
+                        {...register('additionalRecipientsLevel2')}
+                      />
+                    )
+                  : null,
+              },
+              {
+                ...register('haveAdditionalRecipients'),
+                children: t('Distribution_status.send_with_default_comments'),
+                conditional: haveAdditionalRecipients
+                  ? (
+                      <TextArea
+                        className="mt-4"
+                        label={t('Change_distribution.default_recipients_label')}
+                        {...register('additionalRecipients')}
+                      />
+                    )
+                  : null,
+              },
+            ]}
+            />
+          )
+        : (
+            <Checkboxes items={[{
+              ...register('haveAdditionalRecipients'),
+              children: t('Distribution_status.individually_selected_recipients', { type }),
+              hint: t('Change_distribution.individually_selected_recipients_hint'),
+              conditional: haveAdditionalRecipients
+                ? <TextArea className="mt-4" label={t('Change_distribution.individually_selected_recipients_label')} {...register('additionalRecipients')} />
+                : null,
+            }]}
+            />
+          )}
       <ButtonGroup>
         <Button type="submit" aria-label={t('review_button')}>{t('review_button')}</Button>
       </ButtonGroup>

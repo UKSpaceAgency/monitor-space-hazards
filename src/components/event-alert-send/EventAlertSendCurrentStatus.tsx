@@ -15,10 +15,26 @@ type EventAlertSendCurrentStatusProps = {
   data: EventAlertData;
 };
 
+const formatRecipients = (value?: string) => {
+  if (!value?.trim()) {
+    return '-';
+  }
+
+  return value.split(/[,;]+/).map(email => email.trim()).filter(Boolean).join('; ') || '-';
+};
+
 const EventAlertSendCurrentStatus = ({ type, detailsSummary, detailsContent, data }: EventAlertSendCurrentStatusProps) => {
   const t = useTranslations('Forms.Send_alert.Distribution_status');
+  const isReentry = type === 're-entry';
 
-  const { isPriority, isStandard, isUkSatellitesOnly, additionalRecipients } = data;
+  const {
+    isPriority,
+    isStandard,
+    isUkSatellitesOnly,
+    additionalRecipients,
+    additionalRecipientsLevel1,
+    additionalRecipientsLevel2,
+  } = data;
 
   return (
     <div>
@@ -54,7 +70,7 @@ const EventAlertSendCurrentStatus = ({ type, detailsSummary, detailsContent, dat
               </TableCell>
             </TableRow>
           )}
-          {type === 're-entry' && (
+          {isReentry && (
             <TableRow>
               <TableCellHeader className="pl-10">
                 {t('alert_for_uk', { type: capitalized(type) })}
@@ -69,14 +85,45 @@ const EventAlertSendCurrentStatus = ({ type, detailsSummary, detailsContent, dat
               {t('using_individual_emails')}
             </TableCellHeader>
           </TableRow>
-          <TableRow>
-            <TableCellHeader className="pl-10">
-              {t('individually_selected_recipients')}
-            </TableCellHeader>
-            <TableCell>
-              {additionalRecipients.split(';').join('\n') ?? '-'}
-            </TableCell>
-          </TableRow>
+          {isReentry
+            ? (
+                <>
+                  <TableRow>
+                    <TableCellHeader className="pl-10">
+                      {t('sent_with_level_1_information')}
+                    </TableCellHeader>
+                    <TableCell>
+                      {formatRecipients(additionalRecipientsLevel1)}
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCellHeader className="pl-10">
+                      {t('sent_with_level_2_information')}
+                    </TableCellHeader>
+                    <TableCell>
+                      {formatRecipients(additionalRecipientsLevel2)}
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCellHeader className="pl-10">
+                      {t('sent_with_default_information')}
+                    </TableCellHeader>
+                    <TableCell>
+                      {formatRecipients(additionalRecipients)}
+                    </TableCell>
+                  </TableRow>
+                </>
+              )
+            : (
+                <TableRow>
+                  <TableCellHeader className="pl-10">
+                    {t('individually_selected_recipients')}
+                  </TableCellHeader>
+                  <TableCell>
+                    {formatRecipients(additionalRecipients)}
+                  </TableCell>
+                </TableRow>
+              )}
         </TableBody>
       </Table>
       <Details summary={detailsSummary}>
