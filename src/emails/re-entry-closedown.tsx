@@ -7,7 +7,7 @@ import { ReentryObjectInformation } from './_components/re-entry/object-informat
 import { ReentryUnderstandingThisReportClosed } from './_components/re-entry/understanding-this-report-closed';
 import { Section } from './_components/section';
 import { Subheader } from './_components/subheader';
-import { createEmailTranslator, objectTypeIndex } from './_utils/utils';
+import { createEmailTranslator } from './_utils/utils';
 
 type ReEntryEmailProps = {
   event: TypeReentryEventOut;
@@ -22,10 +22,6 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, 
   const t = createEmailTranslator({ namespace: 'Emails' });
 
   const objectName = report.object_name ?? event.object_name ?? '';
-  const objectType = report.object_type ?? event.object_type;
-  const objectTypeLabel = objectType
-    ? objectTypeIndex[objectType as keyof typeof objectTypeIndex] ?? objectType
-    : '';
 
   const isClosedownKnown = report.alert_type?.includes('closedown_known');
   const isClosedownConfirmed = isClosedownKnown || report.alert_type?.includes('closedown_unknown');
@@ -34,7 +30,7 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
-      title={`${objectTypeLabel} ${objectName}`.trim()}
+      title={t('Reentry_alert.heading_confirmed', { objectName })}
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >
