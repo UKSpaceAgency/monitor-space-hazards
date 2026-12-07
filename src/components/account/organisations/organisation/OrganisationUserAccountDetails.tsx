@@ -9,6 +9,7 @@ import { deleteUser } from '@/actions/deleteUser';
 import { TopNotificationBanner } from '@/components/TopNotificationBanner';
 import Button from '@/ui/button/button';
 import ButtonGroup from '@/ui/button-group/button-group';
+import { isAgencyApprover } from '@/utils/Roles';
 
 type OrganisationUserAccountDetailsProps = {
   user: TypeUserOut;
@@ -77,11 +78,11 @@ const OrganisationUserAccountDetails = ({ user }: OrganisationUserAccountDetails
         >
           {t('delete_user')}
         </Button>
-        {/* {(isAgencyUser(user.role) || isGovUser(user.role)) && (
+        {isAgencyApprover(session.data?.user.role) && (
           <Button as="link" href={`/account/alert-settings/${user.id}`} aria-label="Edit alert settings">
             {t('edit_alert_settings')}
           </Button>
-        )} */}
+        )}
         <Button
           as="link"
           href={`/account/organisations/${user.organization_id}`}
