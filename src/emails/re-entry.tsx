@@ -68,7 +68,6 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
       <ReentryAssessment
         executiveSummary={assessment}
         shortId={event.short_id}
-        executiveSummary={executiveSummaryComment}
         noLocations={locationsAtRisk.length === 0}
         noImpact={report.impact?.by_nation == null && report.impact?.maritime_and_airspace == null && report.impact?.overseas_territories_and_crown_dependencies == null}
       />
