@@ -20,8 +20,8 @@ const formatProbability = (value: number | null | undefined) =>
 
 const LabelledRow = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <Row className="!w-full">
-    <Column className="w-1/2 p-2 pl-0 text-sm font-bold align-top">{label}</Column>
-    <Column className="w-1/2 p-2 text-sm align-top">{children}</Column>
+    <Column className="w-1/2 pl-0 pr-2 py-1 text-sm font-bold align-top">{label}</Column>
+    <Column className="w-1/2 px-2 py-1 text-sm align-top">{children}</Column>
   </Row>
 );
 
@@ -37,9 +37,9 @@ export const LocationRisk = ({ location }: LocationRiskProps) => {
     <Section title={t('title', { location: name })}>
       <EmailSection className="!w-full">
         <Row className="!w-full">
-          <Column className="w-1/2 p-2 pl-0 text-sm font-bold align-top">{t('risk')}</Column>
+          <Column className="w-1/2 pl-0 pr-2 py-1 text-sm font-bold align-top">{t('risk')}</Column>
           <Column
-            className="w-1/2 p-2 text-sm text-center"
+            className="w-1/2 px-2 py-1 text-sm text-center"
             style={riskStyle && { backgroundColor: riskStyle.background, color: riskStyle.text }}
           >
             {risk ?? '-'}
@@ -50,6 +50,9 @@ export const LocationRisk = ({ location }: LocationRiskProps) => {
         </LabelledRow>
         <LabelledRow label={t('probability_of_reentry')}>
           {formatProbability(location.atmospheric_probability)}
+        </LabelledRow>
+        <LabelledRow label={t('number_of_overflights')}>
+          {overflightTimes.length}
         </LabelledRow>
         <LabelledRow label={t('overflight_times')}>
           {overflightTimes.length > 0
@@ -63,7 +66,7 @@ export const LocationRisk = ({ location }: LocationRiskProps) => {
             : t('no_overflights')}
         </LabelledRow>
       </EmailSection>
-      {location?.map_src && <Map src={location.map_src} className="pt-4" />}
+      {location?.map_src && <Map src={location.map_src} showLegend={false} className="pt-4" />}
     </Section>
   );
 };

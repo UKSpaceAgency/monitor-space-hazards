@@ -58,13 +58,18 @@ export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWar
         contact: chunks => <Link href={`${env.NEXTAUTH_URL}/contact`}>{chunks}</Link>,
         button: chunks => <Text className="text-sm mt-0"><Button className="bg-[#006ebb] p-2 text-white rounded" href={contactLinkWithShortId}>{chunks}</Button></Text>,
       })}
+      {isReentryWarning && (
+        <Text className="text-sm mt-0">
+          {t.rich('analysis_process')}
+        </Text>
+      )}
       <EmailSection className="pb-4 !w-full">
         <Img
           src={withPlaceholders ? '{{UKSA_LOGO.src}}' : 'https://www.dev.monitor-space-hazards.service.gov.uk/uksa.png'}
           alt="UK Space Agency Logo"
-          width="113"
-          height="31"
-          className="w-[113px] h-[31px]"
+          width="200"
+          height="56"
+          className="w-[200px] h-[56px]"
         />
       </EmailSection>
       {isReentryWarning && <Text className="text-sm mt-0">{t('service_note')}</Text>}

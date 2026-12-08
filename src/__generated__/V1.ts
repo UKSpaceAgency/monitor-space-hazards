@@ -142,6 +142,7 @@ import {
   TypePostConjunctionReportsParams,
   TypePostReentryEventReportsParams,
   TypePostTipsParams,
+  TypeReentryAlertDryRunOut,
   TypeReentryEventAlertIn,
   TypeReentryEventAlertOut,
   TypeReentryEventCount,
@@ -1718,7 +1719,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
     data: TypeReentryEventAlertIn,
     params: RequestParams = {},
   ) =>
-    this.request<TypeAlertDryRunOut, void | TypeHTTPValidationError>({
+    this.request<TypeReentryAlertDryRunOut, void | TypeHTTPValidationError>({
       path: `/v1/reentry-events/${shortId}/alerts/latest/dry-run`,
       method: "PUT",
       body: data,
@@ -2993,7 +2994,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
       format: "json",
       ...params,
     }); /**
-   * @description ## Description Updates information about specific user. |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|Update within Organisation| |Government user|-| |Government admin|Update within Organisation| |International user|-| |International admin|Update within Organisation| |Agency user|-| |Agency admin|Update within Organisation| |Agency analyst|Update within Organisation| |Agency approver|Update within Organisation| |Agency superuser|Update| |Regulator user|-| |Regulator admin|Update within Organisation|
+   * @description ## Description Updates information about specific user. |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|Update within Organisation| |Government user|-| |Government admin|Update within Organisation| |International user|-| |International admin|Update within Organisation| |Agency user|-| |Agency admin|Update within Organisation| |Agency analyst|Update within Organisation| |Agency approver|Update| |Agency superuser|Update| |Regulator user|-| |Regulator admin|Update within Organisation|
    *
    * @tags users
    * @name PatchUsersUserId

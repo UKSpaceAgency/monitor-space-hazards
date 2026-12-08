@@ -98,3 +98,19 @@ export const getCommentLevel = (
   }
   return '';
 };
+
+/** Email distribution level: 1 / 2 lists, or null for additional (level-neutral) recipients. */
+export type ReentryEmailDistributionLevel = 1 | 2 | null;
+
+/** Parse BE email `level` payload into 1 / 2 / null (additional recipients). */
+export const parseReentryEmailDistributionLevel = (
+  level: unknown,
+): ReentryEmailDistributionLevel => {
+  if (level === 2 || level === '2') {
+    return 2;
+  }
+  if (level === 1 || level === '1') {
+    return 1;
+  }
+  return null;
+};

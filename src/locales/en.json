@@ -979,6 +979,9 @@
     "pdf_title": "Re-entry alert for {objectName} - Report {reportNumber}",
     "pdf_title_closed": "Re-entry alert for {objectName} - Report {reportNumber} (Closed)",
     "report_info": "<p><bold>Report {number}</bold> updated on {time} UTC</p>",
+    "report_snapshot_banner": "You are viewing report {number} as it was uploaded. Changes made later using ‘edit this report’ are not shown. <current>View the current alert</current>.",
+    "download_report_pdf": "Download as PDF",
+    "download_report_pdf_label": "Download {shortId} Report {number} as PDF",
     "accordion": {
       "event_details": "Event details",
       "additional_object_details": "Additional object and orbit details",
@@ -2238,7 +2241,7 @@
     "Send_alert": {
       "title": "Send to additional recipients",
       "content": "<p>This page shows you the current distribution status of the {type} and allows you to manually distribute the event to additional recipients.</p><p>If it is not already, you can choose to make the event a Level 2 Warning {type}. You are also able to manually select individual emails to send the event to.</p>",
-      "review_button": "Review",
+      "review_button": "Review selection",
       "Distribution_status": {
         "title": "Current distribution status",
         "using_distribution_lists": "Using distribution lists",
@@ -2248,6 +2251,12 @@
         "priority_alert": "Level 2 (Warning) {type} distribution list",
         "using_individual_emails": "Using individual emails",
         "individually_selected_recipients": "Individually selected recipients",
+        "send_with_level_1_comments": "Send with Level 1 (alert) comments",
+        "send_with_level_2_comments": "Send with Level 2 (warning) comments",
+        "send_with_default_comments": "Send with default comments",
+        "sent_with_level_1_information": "Sent with level 1 (alert) information",
+        "sent_with_level_2_information": "Sent with level 2 (warning) information",
+        "sent_with_default_information": "Sent with default information",
         "sent_to_distribution_list": "Sent to distribution list",
         "not_sent_to_distribution_list": "Not sent to distribution list"
       },
@@ -2255,7 +2264,10 @@
         "title": "Choose who to message",
         "hint": "Select all that apply. <link>View distribution list</link>.",
         "individually_selected_recipients_hint": "If you wish to send the alert/warning to individual recipients not currently receiving communications, you can do so here.",
-        "individually_selected_recipients_label": "Provide individual email addresses to receive communications about this event in the box below. Separate each email address with a semi-colon."
+        "individually_selected_recipients_label": "Provide individual email addresses to receive communications about this event in the box below. Separate each email address with a semi-colon.",
+        "level_1_recipients_label": "Provide individual email addresses to receive communications containing Level 1 (alert) comments. Separate each email address with a semi-colon.",
+        "level_2_recipients_label": "Provide individual email addresses to receive communications containing Level 2 (warning) comments. Separate each email address with a semi-colon.",
+        "default_recipients_label": "Provide individual email addresses to receive communications containing default comments. Separate each email address with a semi-colon."
       },
       "Review": {
         "title": "Review your alert before sending",
@@ -2264,6 +2276,9 @@
         "make_this_standard": "Send to Level 1 (Alert) {type} distribution list:",
         "make_this_uk_satellites_only": "Send to UK-licensed satellites {type} distribution list:",
         "send_alerts_to_selected_users": "Send alert/warning to selected users:",
+        "send_with_level_1_comments": "Send with Level 1 (alert) comments:",
+        "send_with_level_2_comments": "Send with Level 2 (warning) comments:",
+        "send_with_default_comments": "Send with default comments:",
         "change": "Change",
         "send_alerts": "Send alert/warning",
         "return": "Return to review edits page"
@@ -2398,6 +2413,9 @@
     "Reentry_alert": {
       "title": "{risk} Risk Uncontrolled Re-Entry Alert - Report {reportNumber}",
       "title_closed": "Re-entry Close Down - Report {reportNumber}",
+      "heading_alert": "Uncontrolled Re-Entry Alert: {objectName}",
+      "heading_warning": "Uncontrolled Re-Entry Warning: {objectName}",
+      "heading_confirmed": "Re-Entry Confirmed: {objectName}",
       "risk_probabilities_title": "UK Risk Probabilities",
       "event_summary_title": "Event Summary",
       "regions_at_risk_title": "Regions at Risk",
@@ -2408,14 +2426,13 @@
       "banner": "Uncontrolled Re-Entry Warning - Level {level}",
       "guidance_on_response_title": "Guidance on response",
       "other_regions_at_risk_title": "Other Regions At Risk",
-      "reentry_window_worldwide_title": "Re-entry window worldwide",
-      "reentry_window_worldwide_content": "Overflight times indicate the approximate time the re-entering object's orbital path passes over, or in close proximity to, the UK, UK NAVAREA and UK Flight Information Regions. They are the approximate time(s) at which UK interests could be potentially at risk from the re-entry.",
+      "reentry_window_help": "Overflight times indicate the approximate time the re-entering object's orbital path passes over, or in close proximity to, the UK, Overseas Territories and Crown Dependencies, UK NAVAREA and UK Flight Information Regions. They are the approximate time(s) at which UK interests could be potentially at risk from the re-entry.",
       "utc_note": "* Coordinated Universal Time (UTC) is 1 hour behind British Summer Time (BST) and the same as Greenwich Mean Time (GMT).",
       "Regions_at_risk": {
-        "title": "Regions At Risk (Re-Entry Over)",
-        "uk_mainland": "UK Mainland",
-        "maritime_and_airspace": "Airspace And Maritime",
-        "overseas_territories_and_crown_dependencies": "UK CDOTS",
+        "title": "Regions at Risk (Re-entry Over)",
+        "uk_mainland": "UK nation",
+        "maritime_and_airspace": "Airspace and Maritime",
+        "overseas_territories_and_crown_dependencies": "Overseas Territories and Crown Dependencies",
         "no_regions_affected": "No Regions Affected"
       },
       "Assessment": {
@@ -2438,7 +2455,8 @@
         "number_of_overflights": "Number of overflights",
         "overflight_times": "Overflight Times",
         "no_overflights": "No overflights",
-        "no_individual_locations": "Risk to UK interests does not meet the threshold for individual territory reporting"
+        "no_individual_locations": "Risk to UK interests does not meet the threshold for individual territory reporting",
+        "no_impact": "No impact identified"
       },
       "Potential_impact": {
         "by_nation_title": "Potential impact by UK nation",
@@ -2494,6 +2512,10 @@
         "width": "Width",
         "licensing_country": "Licensing Country",
         "expected_survivability": "Expected Survivability to Ground",
+        "span": "Span",
+        "inclination": "Inclination",
+        "apogee": "Apogee",
+        "perigee": "Perigee",
         "report_number": "Report Number"
       },
       "Event_details": {
@@ -2691,6 +2713,7 @@
       "content_notification": "<p>For assistance in managing an incident, or for more information, please contact our Operations, Analysis and Response Team:</p><button>Operations Support</button><p>Or email us: <nspocemail>NSPOCincidents@ukspaceagency.gov.uk</nspocemail> and <orbitalemail>OrbitalAnalysts@ukspaceagency.gov.uk</orbitalemail>.</p><p><contact>Additional contact details</contact> are available via <contact>Monitor Space Hazards</contact>. Monitor Space Hazards is a service provided by the UK Space Agency via the National Space Operations Centre.</p>",
       "content_short": "<p>Please direct any questions about this event to <nspocemail>nspoc@ukspaceagency.gov.uk</nspocemail></p><p>Monitor Space Hazards is a service provided by the UK Space Agency through the National Space Operations Centre.</p>",
       "content_reentry": "<p>For urgent enquiries about this event, email <nspocemail>NSPOCincidents@ukspaceagency.gov.uk</nspocemail>.</p><p>We welcome your feedback and ideas to improve future reports. If you're not signed up to <link>Monitor Space Hazards - GOV.UK</link> and would like access to the service, please contact us.</p><p>Sign in to view analysis and additional information: <link>Monitor Space Hazards - GOV.UK</link></p>",
+      "analysis_process": "Analysis process used for generating this report: <bold>Standard</bold>",
       "service_note": "Monitor Space Hazards is a service provided by the UK Space Agency via the National Space Operations Centre."
     }
   },
