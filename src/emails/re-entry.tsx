@@ -48,6 +48,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
 
   const objectName = report.object_name ?? event.object_name ?? '';
   const headingKey = level === 2 ? 'Reentry_alert.heading_warning' : 'Reentry_alert.heading_alert';
+  const heading = [t(headingKey), objectName].filter(Boolean).join('\n');
 
   const risk = getReentryFragmentsRisk({
     fragmentsRisk: event.highest_impact?.highest_risk,
@@ -58,7 +59,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
-      title={t(headingKey, { objectName })}
+      title={heading}
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >

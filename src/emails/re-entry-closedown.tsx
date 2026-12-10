@@ -22,6 +22,7 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, 
   const t = createEmailTranslator({ namespace: 'Emails' });
 
   const objectName = report.object_name ?? event.object_name ?? '';
+  const heading = [t('Reentry_alert.heading_confirmed'), objectName].filter(Boolean).join('\n');
 
   const isClosedownKnown = report.alert_type?.includes('closedown_known');
   const isClosedownConfirmed = isClosedownKnown || report.alert_type?.includes('closedown_unknown');
@@ -30,7 +31,7 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
-      title={t('Reentry_alert.heading_confirmed', { objectName })}
+      title={heading}
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >
