@@ -2413,9 +2413,9 @@
     "Reentry_alert": {
       "title": "{risk} Risk Uncontrolled Re-Entry Alert - Report {reportNumber}",
       "title_closed": "Re-entry Close Down - Report {reportNumber}",
-      "heading_alert": "Uncontrolled Re-Entry Alert: {objectName}",
-      "heading_warning": "Uncontrolled Re-Entry Warning: {objectName}",
-      "heading_confirmed": "Re-Entry Confirmed: {objectName}",
+      "heading_alert": "Uncontrolled Re-Entry Alert",
+      "heading_warning": "Uncontrolled Re-Entry Warning",
+      "heading_confirmed": "Re-Entry Confirmed",
       "risk_probabilities_title": "UK Risk Probabilities",
       "event_summary_title": "Event Summary",
       "regions_at_risk_title": "Regions at Risk",
