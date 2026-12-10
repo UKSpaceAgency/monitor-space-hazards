@@ -45,7 +45,7 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, 
         executiveSummaryComment={assessment}
       />
       <Section title={t('Reentry_alert.object_information_title')}>
-        <ReentryObjectInformation event={event} report={report} withFullDetails />
+        <ReentryObjectInformation event={event} report={report} />
       </Section>
       <ReentryUnderstandingThisReportClosed level={level ?? 1} shortId={event.short_id} />
     </Layout>

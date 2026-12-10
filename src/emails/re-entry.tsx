@@ -81,7 +81,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
         <Text className="italic mb-0 mt-4">{t('Reentry_alert.reentry_window_help')}</Text>
       </EmailSection>
       <Section title={t('Reentry_alert.additional_object_information_title')}>
-        <ReentryObjectInformation event={event} report={report} withFullDetails withSurvivability />
+        <ReentryObjectInformation event={event} report={report} withSurvivability />
       </Section>
       <ReentryRegionsAtRisk report={report} />
       <ReentryPotentialImpact report={report} group="uk_mainland" />
