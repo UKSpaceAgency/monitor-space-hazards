@@ -67,6 +67,14 @@ export const defaultTranslationValues: RichTranslationValues = {
   b: chunks => <b>{chunks}</b>,
 };
 
+/** TIP IDs at or above this value use UKSA Enhanced analysis; below use Standard. */
+export const UKSA_ENHANCED_TIP_EXTERNAL_ID_THRESHOLD = 1_000_000;
+
+export function isUksaEnhancedAnalysisProcess(tipExternalId: string | null | undefined): boolean {
+  const id = Number(tipExternalId);
+  return Number.isFinite(id) && id >= UKSA_ENHANCED_TIP_EXTERNAL_ID_THRESHOLD;
+}
+
 export function createEmailTranslator<NestedKey extends Parameters<typeof createTranslator>[0]['namespace']>({ namespace }: { namespace: NestedKey }) {
   const translator = createTranslator({
     locale: 'en',
