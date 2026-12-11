@@ -9,7 +9,7 @@ export const Markdown = (props: MarkdownProps) => {
           fontSize: '14px',
           lineHeight: '20px',
           marginTop: '0',
-          marginBottom: '16px',
+          marginBottom: '12px',
         },
       }}
       {...props}

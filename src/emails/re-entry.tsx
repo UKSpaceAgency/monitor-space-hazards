@@ -70,8 +70,8 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
         noLocations={locationsAtRisk.length === 0}
         noImpact={report.impact?.by_nation == null && report.impact?.maritime_and_airspace == null && report.impact?.overseas_territories_and_crown_dependencies == null}
       />
-      {locationsAtRisk.length > 0 && <ReentryLocationsAtRisk locations={locationsAtRisk} report={report} />}
-      <EmailSection className="!w-full pb-8">
+      {locationsAtRisk.length === 0 && <ReentryLocationsAtRisk locations={locationsAtRisk} report={report} />}
+      <EmailSection className="!w-full pb-6">
         <Map src="{{WORLD_MAP.src}}" showLegend className="pb-6" />
         <ReentryEventSummary
           event={event}

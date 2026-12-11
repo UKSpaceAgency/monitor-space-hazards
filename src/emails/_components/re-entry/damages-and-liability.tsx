@@ -18,7 +18,7 @@ export const ReentryDamagesAndLiability = ({ damagesLiabilityComment }: ReentryD
 
   return (
     <Section className="!w-full">
-      <Text className="text-sm mt-0 mb-4 font-bold">{t('title')}</Text>
+      <Text className="text-sm mt-0 mb-3 font-bold">{t('title')}</Text>
       <Markdown>{damagesLiabilityComment}</Markdown>
     </Section>
   );
