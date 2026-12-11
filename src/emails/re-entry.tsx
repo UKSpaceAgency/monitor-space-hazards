@@ -59,6 +59,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
+      tipExternalId={report.tip_external_id ?? event.tip_external_id}
       title={heading}
       withPlaceholders={withPlaceholders}
       isReentryWarning

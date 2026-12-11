@@ -31,6 +31,7 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
+      tipExternalId={report.tip_external_id ?? event.tip_external_id}
       title={heading}
       withPlaceholders={withPlaceholders}
       isReentryWarning
@@ -73,6 +74,7 @@ ReEntryClosedownEmail.PreviewProps = {
     licensed_country: 'United States',
     short_id: '1234567890',
     norad_id: '43657',
+    tip_external_id: '68131',
     uk_response_comment: 'Recovery and clean up',
     press_attention_comment: 'Press attention',
     executive_summary_comment: 'Executive summary',
@@ -83,6 +85,7 @@ ReEntryClosedownEmail.PreviewProps = {
   report: {
     alert_type: ['closedown_known'],
     norad_id: '43657',
+    tip_external_id: '68131',
     decay_epoch: '2026-01-08T00:34:00Z',
     uncertainty_window: 1,
     estimated_mass: 2000,

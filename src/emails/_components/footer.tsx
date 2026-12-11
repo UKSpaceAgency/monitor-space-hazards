@@ -1,7 +1,7 @@
 import { Button, Img, Section as EmailSection } from '@react-email/components';
 import { useMemo } from 'react';
 
-import { createEmailTranslator } from '@/emails/_utils/utils';
+import { createEmailTranslator, isUksaEnhancedAnalysisProcess } from '@/emails/_utils/utils';
 import { env } from '@/libs/Env';
 
 import { Link } from './link';
@@ -15,9 +15,10 @@ type FooterProps = {
   isReentryWarning?: boolean;
   eventType?: 'conjunction' | 're-entry' | 'fragmentation';
   shortId?: string;
+  tipExternalId?: string | null;
 };
 
-export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWarning, eventType, shortId }: FooterProps) => {
+export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWarning, eventType, shortId, tipExternalId }: FooterProps) => {
   const t = createEmailTranslator({ namespace: 'Emails.Footer' });
 
   const key = isReentryWarning ? 'content_reentry' : isShort ? 'content_short' : isNotification ? 'content_notification' : 'content';
@@ -60,7 +61,11 @@ export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWar
       })}
       {isReentryWarning && (
         <Text className="text-sm mt-0">
-          {t.rich('analysis_process')}
+          {t.rich(
+            isUksaEnhancedAnalysisProcess(tipExternalId)
+              ? 'analysis_process_uksa_enhanced'
+              : 'analysis_process_standard',
+          )}
         </Text>
       )}
       <EmailSection className="pb-4 !w-full">
