@@ -41,7 +41,7 @@ export const ReentryAssessmentClosed = ({ event, report, executiveSummaryComment
     <Section title={t('title')}>
       <EmailSection className="!w-full pb-4">
         {executiveSummaryComment && (
-          <Text className="italic">{executiveSummaryComment}</Text>
+          <Text className="text-2xs italic">{executiveSummaryComment}</Text>
         )}
         <Text>
           Sign in to view analysis and additional information:
@@ -51,11 +51,11 @@ export const ReentryAssessmentClosed = ({ event, report, executiveSummaryComment
         <Table data={data} />
       </EmailSection>
       <EmailSection className="!w-full pb-4">
-        <Text className="italic mb-2">{t('potential_debris_field')}</Text>
+        <Text className="text-2xs italic mb-2">{t('potential_debris_field')}</Text>
         <Map src="{{DEBRIS_FIELD_MAP.src}}" width="600" showLegend={false} />
       </EmailSection>
       <EmailSection className="!w-full">
-        <Text className="italic mb-2">{t('flight_path')}</Text>
+        <Text className="text-2xs italic mb-2">{t('flight_path')}</Text>
         <Map src="{{FLIGHT_PATH_MAP.src}}" width="600" />
       </EmailSection>
     </Section>

@@ -10,7 +10,7 @@ type SectionProps = {
 export const Section = ({ children, className, style, title }: SectionProps) => {
   return (
     <EmailSection className={`${className} pb-6`} style={style}>
-      <Heading className="text-base m-0">
+      <Heading className="text-sm m-0">
         {title}
       </Heading>
       <Separator />

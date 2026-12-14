@@ -7,7 +7,6 @@ import { getReentryFragmentsRisk } from '@/utils/ReentryRisk';
 import { Layout } from './_components/layout';
 import { Map } from './_components/map';
 import { ReentryAssessment } from './_components/re-entry/assessment';
-import { ReentryDamagesAndLiability } from './_components/re-entry/damages-and-liability';
 import { ReentryEventSummary } from './_components/re-entry/event-summary';
 import { ReentryHandlingSpaceDebris } from './_components/re-entry/handling-space-debris';
 import { ReentryLocationsAtRisk } from './_components/re-entry/locations-at-risk';
@@ -71,7 +70,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
         noLocations={locationsAtRisk.length === 0}
         noImpact={report.impact?.by_nation == null && report.impact?.maritime_and_airspace == null && report.impact?.overseas_territories_and_crown_dependencies == null}
       />
-      {locationsAtRisk.length === 0 && <ReentryLocationsAtRisk locations={locationsAtRisk} report={report} />}
+      {locationsAtRisk.length > 0 && <ReentryLocationsAtRisk locations={locationsAtRisk} report={report} />}
       <EmailSection className="!w-full pb-6">
         <Map src="{{WORLD_MAP.src}}" showLegend className="pb-6" />
         <ReentryEventSummary
@@ -80,7 +79,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
           decayEpoch={report.decay_epoch ?? event.decay_epoch}
           uncertaintyWindow={report.uncertainty_window ?? event.uncertainty_window}
         />
-        <Text className="italic mb-0 mt-4">{t('Reentry_alert.reentry_window_help')}</Text>
+        <Text className="text-2xs italic mb-0 mt-4">{t('Reentry_alert.reentry_window_help')}</Text>
       </EmailSection>
       <Section title={t('Reentry_alert.additional_object_information_title')}>
         <ReentryObjectInformation event={event} report={report} withSurvivability />
@@ -90,8 +89,7 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
       <ReentryPotentialImpact report={report} group="overseas_territories_and_crown_dependencies" />
       <ReentryPotentialImpact report={report} group="maritime_and_airspace" />
       <Section title={t('Reentry_alert.guidance_on_response_title')}>
-        <ReentryDamagesAndLiability damagesLiabilityComment={event.damages_liability_comment} />
-        <ReentryHandlingSpaceDebris event={event} withTopSpacing={Boolean(event.damages_liability_comment)} />
+        <ReentryHandlingSpaceDebris event={event} />
         <ReentryPressAttention pressAttention={event.press_attention_comment} />
       </Section>
       <ReentryUnderstandingThisReport level={level ?? 1} />

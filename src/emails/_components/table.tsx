@@ -10,6 +10,10 @@ type TableProps = {
   striped?: boolean;
 } & ComponentProps<'table'>;
 
+/** Wide enough for labels like "Overseas Territories and Crown Dependencies". */
+const FIRST_COLUMN_WIDTH = '58%';
+const OTHER_COLUMN_WIDTH = '42%';
+
 export const Table = ({ data, striped, ...props }: TableProps) => {
   const cellsLength = data[0]?.length ?? 2;
   return (
@@ -21,9 +25,9 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
             'bg-[#f2f2f2]': striped && index % 2 === 0,
           })}
         >
-          {row.map((cell, index) => {
-            const isFirstColumn = index === 0;
-            const isRisk = cell === 'High' || cell === 'Medium' || cell === 'Low';
+          {row.map((cell, cellIndex) => {
+            const isFirstColumn = cellIndex === 0;
+            const isRisk = typeof cell === 'string' && cell in riskColours;
 
             const riskStyle = isRisk
               ? {
@@ -34,15 +38,22 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
 
             return (
               <Column
-                key={index}
-                className={clsx('px-2 py-1 text-sm w-1/3', {
-                  'w-2/3': !isFirstColumn && cellsLength === 2,
+                key={cellIndex}
+                className={clsx('px-2 py-1 text-sm', {
                   'font-bold': isFirstColumn,
                   'align-top': !isFirstColumn,
                   'text-center': isRisk,
                   'text-left': !isRisk,
                 })}
-                style={{ ...riskStyle }}
+                style={{
+                  ...riskStyle,
+                  ...(cellsLength === 2
+                    ? {
+                        width: isFirstColumn ? FIRST_COLUMN_WIDTH : OTHER_COLUMN_WIDTH,
+                        whiteSpace: isFirstColumn ? 'nowrap' : undefined,
+                      }
+                    : undefined),
+                }}
               >
                 {cell ?? 'Unknown'}
               </Column>
