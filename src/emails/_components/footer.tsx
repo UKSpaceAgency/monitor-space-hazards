@@ -77,7 +77,7 @@ export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWar
           className="w-[200px] h-[56px]"
         />
       </EmailSection>
-      {isReentryWarning && <Text className="text-sm mt-0">{t('service_note')}</Text>}
+      {isReentryWarning && <Text className="text-sm !mt-0">{t('service_note')}</Text>}
       <Link href="mailto:monitorspacehazards@ukspaceagency.gov.uk?subject=Unsubscribe" className="text-sm">Unsubscribe</Link>
     </Section>
   );
