@@ -23,7 +23,7 @@ export const ReentryAssessment = ({ shortId, executiveSummary, noLocations, noIm
       {executiveSummary && <Markdown>{executiveSummary}</Markdown>}
       {noLocations && <Text>{tLocations('no_individual_locations')}</Text>}
       {noImpact && <Text>{tPotentialImpact('no_impact')}</Text>}
-      <Text>
+      <Text className="!mb-0">
         Sign in to view analysis and additional information:
         {' '}
         <Link href={`${env.NEXTAUTH_URL}/re-entries/${shortId}/alert`}>Monitor Space Hazards - GOV.UK</Link>
