@@ -29,7 +29,7 @@ export const Header = ({ title, subtitle, banner, withPlaceholders }: HeaderProp
       {title && (
         <>
           {title.split('\n').map(line => (
-            <Heading key={line} className="text-base m-0">
+            <Heading key={line} className="text-sm m-0">
               {line}
             </Heading>
           ))}
@@ -38,7 +38,7 @@ export const Header = ({ title, subtitle, banner, withPlaceholders }: HeaderProp
       )}
       {subtitle && (
         <>
-          <Heading className="text-base m-0">
+          <Heading className="text-sm m-0">
             {subtitle}
           </Heading>
           <Separator />

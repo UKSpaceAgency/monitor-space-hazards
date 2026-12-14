@@ -21,7 +21,7 @@ export const riskColours = {
     text: '#0f385c',
   },
   'Very low': {
-    background: '#cecece',
+    background: '#f2f2f2',
     text: '#0b0c0c',
   },
   'Low': {
