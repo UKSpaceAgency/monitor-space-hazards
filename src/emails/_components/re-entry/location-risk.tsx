@@ -13,6 +13,8 @@ import { Section } from '../section';
 
 type LocationRiskProps = {
   location: ReentryLocationAtRisk;
+  /** Risk is only shown when multiple regions are individually reportable. */
+  showRisk?: boolean;
 };
 
 const formatProbability = (value: number | null | undefined) =>
@@ -25,7 +27,7 @@ const LabelledRow = ({ label, children }: { label: string; children: React.React
   </Row>
 );
 
-export const LocationRisk = ({ location }: LocationRiskProps) => {
+export const LocationRisk = ({ location, showRisk = false }: LocationRiskProps) => {
   const t = createEmailTranslator({ namespace: 'Emails.Reentry_alert.Location_risk' });
 
   const name = getLocationName(location.key, location.name);
@@ -36,15 +38,17 @@ export const LocationRisk = ({ location }: LocationRiskProps) => {
   return (
     <Section title={t('title', { location: name })}>
       <EmailSection className="!w-full">
-        <Row className="!w-full">
-          <Column className="w-1/2 pl-0 pr-2 py-1 text-sm font-bold align-top">{t('risk')}</Column>
-          <Column
-            className="w-1/2 px-2 py-1 text-sm text-center"
-            style={riskStyle && { backgroundColor: riskStyle.background, color: riskStyle.text }}
-          >
-            {risk ?? '-'}
-          </Column>
-        </Row>
+        {showRisk && (
+          <Row className="!w-full">
+            <Column className="w-1/2 pl-0 pr-2 py-1 text-sm font-bold align-top">{t('risk')}</Column>
+            <Column
+              className="w-1/2 px-2 py-1 text-sm text-center"
+              style={riskStyle && { backgroundColor: riskStyle.background, color: riskStyle.text }}
+            >
+              {risk ?? '-'}
+            </Column>
+          </Row>
+        )}
         <LabelledRow label={t('probability_of_debris_impact')}>
           {formatProbability(location.fragments_probability)}
         </LabelledRow>
