@@ -5,6 +5,7 @@ import { createEmailTranslator, isUksaEnhancedAnalysisProcess } from '@/emails/_
 import { env } from '@/libs/Env';
 
 import { Link } from './link';
+import { OfficialSensitive } from './official-sensitive';
 import { Section } from './section';
 import { Text } from './text';
 
@@ -72,13 +73,14 @@ export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWar
         <Img
           src={withPlaceholders ? '{{UKSA_LOGO.src}}' : 'https://www.dev.monitor-space-hazards.service.gov.uk/uksa.png'}
           alt="UK Space Agency Logo"
-          width="200"
-          height="56"
-          className="w-[200px] h-[56px]"
+          width="160"
+          height="45"
+          className="w-[160px] h-[45px]"
         />
       </EmailSection>
       {isReentryWarning && <Text className="text-sm !mt-0">{t('service_note')}</Text>}
       <Link href="mailto:monitorspacehazards@ukspaceagency.gov.uk?subject=Unsubscribe" className="text-sm">Unsubscribe</Link>
+      <OfficialSensitive />
     </Section>
   );
 };
