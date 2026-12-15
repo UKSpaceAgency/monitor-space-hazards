@@ -1,4 +1,4 @@
-import { Heading, Img, Section, Text } from '@react-email/components';
+import { Img, Section, Text } from '@react-email/components';
 
 import { OfficialSensitive } from './official-sensitive';
 import { Separator } from './separator';
@@ -30,18 +30,18 @@ export const Header = ({ title, subtitle, banner, withPlaceholders }: HeaderProp
       {title && (
         <>
           {title.split('\n').map(line => (
-            <Heading key={line} className="text-sm m-0">
+            <Text key={line} className="text-sm font-bold m-0">
               {line}
-            </Heading>
+            </Text>
           ))}
           <Separator />
         </>
       )}
       {subtitle && (
         <>
-          <Heading className="text-sm m-0">
+          <Text className="text-sm font-bold m-0">
             {subtitle}
-          </Heading>
+          </Text>
           <Separator />
         </>
       )}

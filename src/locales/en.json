@@ -2414,6 +2414,7 @@
       "title": "{risk} Risk Uncontrolled Re-Entry Alert - Report {reportNumber}",
       "title_closed": "Re-entry Close Down - Report {reportNumber}",
       "heading_alert": "Uncontrolled Re-Entry Alert",
+      "level_1_notice": "Level 1 Analyst Report: See Guidance for Handling Instructions",
       "heading_warning": "Uncontrolled Re-Entry Warning",
       "heading_confirmed": "Re-Entry Confirmed",
       "risk_probabilities_title": "UK Risk Probabilities",
