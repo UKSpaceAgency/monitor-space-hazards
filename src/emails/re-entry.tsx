@@ -63,7 +63,10 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >
-      <Subheader risk={risk} />
+      <Subheader
+        risk={risk}
+        notice={level === 1 ? t('Reentry_alert.level_1_notice') : null}
+      />
       <ReentryAssessment
         executiveSummary={assessment}
         shortId={event.short_id}
