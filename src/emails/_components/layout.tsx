@@ -7,7 +7,6 @@ import { Header } from './header';
 export type LayoutProps = {
   title?: string;
   subtitle?: string;
-  banner?: string;
   withPlaceholders: boolean;
   isNotification?: boolean;
   isShort?: boolean;
@@ -18,7 +17,7 @@ export type LayoutProps = {
   afterFooter?: ReactNode;
 } & ComponentProps<'div'>;
 
-export function Layout({ title, subtitle, banner, withPlaceholders, children, isNotification, isShort, isReentryWarning, eventType, shortId, tipExternalId, afterFooter }: LayoutProps) {
+export function Layout({ title, subtitle, withPlaceholders, children, isNotification, isShort, isReentryWarning, eventType, shortId, tipExternalId, afterFooter }: LayoutProps) {
   return (
     <Tailwind config={{
       theme: {
@@ -91,7 +90,6 @@ export function Layout({ title, subtitle, banner, withPlaceholders, children, is
             <Header
               title={title}
               subtitle={subtitle}
-              banner={banner}
               withPlaceholders={withPlaceholders}
             />
             {children}
