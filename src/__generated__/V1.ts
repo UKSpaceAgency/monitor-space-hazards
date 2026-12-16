@@ -17,7 +17,7 @@ import {
   TypeActivityReport,
   TypeActivityReportOut,
   TypeAlertDryRunOut,
-  TypeAlertSettingsDistributionList,
+  TypeAlertSettingsDistributionListOut,
   TypeAlertSettingsIn,
   TypeAlertSettingsOut,
   TypeAnalysis,
@@ -142,7 +142,7 @@ import {
   TypePostConjunctionReportsParams,
   TypePostReentryEventReportsParams,
   TypePostTipsParams,
-  TypeReentryEvent,
+  TypeReentryAlertDryRunOut,
   TypeReentryEventAlertIn,
   TypeReentryEventAlertOut,
   TypeReentryEventCount,
@@ -150,6 +150,7 @@ import {
   TypeReentryEventPatch,
   TypeReentryEventReportMapDataOut,
   TypeReentryEventReportOut,
+  TypeReentryEventWithLevelsOut,
   TypeSatelliteOrgOut,
   TypeSatelliteOrganizationOut,
   TypeSatelliteUpdateIn,
@@ -185,7 +186,6 @@ import {
   TypeUniqueEventUpdateTextFieldsIn,
   TypeUser,
   TypeUserClientCredentialsOut,
-  TypeUserGroupsIn,
   TypeUserIdOut,
   TypeUserIn,
   TypeUserOut,
@@ -204,14 +204,14 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   getAlerts = (params: RequestParams = {}) =>
-    this.request<TypeAlertSettingsDistributionList[], any>({
+    this.request<TypeAlertSettingsDistributionListOut[], any>({
       path: `/v1/alerts/`,
       method: "GET",
       secure: true,
       format: "json",
       ...params,
     }); /**
-   * @description |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|-| |Government admin|-| |International user|-| |International admin|-| |Agency user|-| |Agency admin|-| |Agency analyst|-| |Agency approver|Update| |Agency superuser|Update| |Regulator user|-| |Regulator admin|-|
+   * @description |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|-| |Government admin|-| |International user|-| |International admin|-| |Agency user|-| |Agency admin|-| |Agency analyst|Update| |Agency approver|Update| |Agency superuser|Update| |Regulator user|-| |Regulator admin|-|
    *
    * @tags alerts
    * @name PatchAlertsUserUserId
@@ -1615,7 +1615,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   getReentryEventsLatest = (params: RequestParams = {}) =>
-    this.request<TypeReentryEvent | null, void>({
+    this.request<TypeReentryEventWithLevelsOut | null, void>({
       path: `/v1/reentry-events/latest`,
       method: "GET",
       secure: true,
@@ -1631,7 +1631,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   getReentryEventsByNoradIdNoradId = (noradId: string, params: RequestParams = {}) =>
-    this.request<TypeReentryEvent, void | TypeHTTPValidationError>({
+    this.request<TypeReentryEventWithLevelsOut, void | TypeHTTPValidationError>({
       path: `/v1/reentry-events/by-norad-id/${noradId}`,
       method: "GET",
       secure: true,
@@ -1647,14 +1647,14 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   getReentryEventsShortId = (shortId: string, params: RequestParams = {}) =>
-    this.request<TypeReentryEventOut | null, void | TypeHTTPValidationError>({
+    this.request<TypeReentryEventWithLevelsOut | null, void | TypeHTTPValidationError>({
       path: `/v1/reentry-events/${shortId}`,
       method: "GET",
       secure: true,
       format: "json",
       ...params,
     }); /**
-   * @description ## Description Updates Reentry Event data by Reentry Event short ID ie. RE25-0031 |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|-| |Government admin|-| |International user|-| |International admin|-| |Agency user|-| |Agency admin|Update| |Agency analyst|Update| |Agency approver|Update| |Agency superuser|Update| |Regulator user|-| |Regulator admin|Update|
+   * @description ## Description Updates Reentry Event data by Reentry Event short ID ie. RE25-0031 |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|-| |Government admin|-| |International user|-| |International admin|-| |Agency user|-| |Agency admin|-| |Agency analyst|Update| |Agency approver|Update| |Agency superuser|Update| |Regulator user|-| |Regulator admin|-|
    *
    * @tags reentry-events
    * @name PatchReentryEventsShortId
@@ -1663,7 +1663,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   patchReentryEventsShortId = (shortId: string, data: TypeReentryEventPatch, params: RequestParams = {}) =>
-    this.request<TypeReentryEventOut, void | TypeHTTPValidationError>({
+    this.request<TypeReentryEventWithLevelsOut, void | TypeHTTPValidationError>({
       path: `/v1/reentry-events/${shortId}`,
       method: "PATCH",
       body: data,
@@ -1719,7 +1719,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
     data: TypeReentryEventAlertIn,
     params: RequestParams = {},
   ) =>
-    this.request<TypeAlertDryRunOut, void | TypeHTTPValidationError>({
+    this.request<TypeReentryAlertDryRunOut, void | TypeHTTPValidationError>({
       path: `/v1/reentry-events/${shortId}/alerts/latest/dry-run`,
       method: "PUT",
       body: data,
@@ -2861,7 +2861,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
       format: "json",
       ...params,
     }); /**
-   * @description |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|Create| |Government admin|Create| |International user|Create| |International admin|Create| |Agency user|Create| |Agency admin|Create| |Agency analyst|Create| |Agency approver|Create| |Agency superuser|Create| |Regulator user|Create| |Regulator admin|Create|
+   * @description |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|-| |Government admin|-| |International user|-| |International admin|-| |Agency user|-| |Agency admin|-| |Agency analyst|Create| |Agency approver|Create| |Agency superuser|Create| |Regulator user|-| |Regulator admin|-|
    *
    * @tags users
    * @name PostUsersMeAlertSettings
@@ -2994,7 +2994,7 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
       format: "json",
       ...params,
     }); /**
-   * @description ## Description Updates information about specific user. |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|Update within Organisation| |Government user|-| |Government admin|Update within Organisation| |International user|-| |International admin|Update within Organisation| |Agency user|-| |Agency admin|Update within Organisation| |Agency analyst|Update within Organisation| |Agency approver|Update within Organisation| |Agency superuser|Update| |Regulator user|-| |Regulator admin|Update within Organisation|
+   * @description ## Description Updates information about specific user. |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|Update within Organisation| |Government user|-| |Government admin|Update within Organisation| |International user|-| |International admin|Update within Organisation| |Agency user|-| |Agency admin|Update within Organisation| |Agency analyst|Update within Organisation| |Agency approver|Update| |Agency superuser|Update| |Regulator user|-| |Regulator admin|Update within Organisation|
    *
    * @tags users
    * @name PatchUsersUserId
@@ -3025,24 +3025,6 @@ export class MshService<SecurityDataType = unknown> extends HttpClient<SecurityD
       path: `/v1/users/${userId}`,
       method: "DELETE",
       secure: true,
-      ...params,
-    }); /**
-   * @description ## Description Replaces the User's group memberships. Groups are clearances, so this is superuser-only. |User Role|Permissions| |-|-| |Satellite operator user|-| |Satellite operator|-| |Satellite operator admin|-| |Government user|-| |Government admin|-| |International user|-| |International admin|-| |Agency user|-| |Agency admin|-| |Agency analyst|-| |Agency approver|-| |Agency superuser|Update| |Regulator user|-| |Regulator admin|-|
-   *
-   * @tags users
-   * @name PutUsersUserIdGroups
-   * @summary Replace a single User's group memberships
-   * @request PUT:/v1/users/{user_id}/groups
-   * @secure
-   */
-  putUsersUserIdGroups = (userId: string, data: TypeUserGroupsIn, params: RequestParams = {}) =>
-    this.request<TypeUser, TypeHTTPValidationError>({
-      path: `/v1/users/${userId}/groups`,
-      method: "PUT",
-      body: data,
-      secure: true,
-      type: ContentType.Json,
-      format: "json",
       ...params,
     });
 }

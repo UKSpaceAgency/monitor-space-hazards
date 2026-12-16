@@ -21,7 +21,7 @@ export const riskColours = {
     text: '#0f385c',
   },
   'Very low': {
-    background: '#cecece',
+    background: '#f2f2f2',
     text: '#0b0c0c',
   },
   'Low': {
@@ -66,6 +66,14 @@ export const defaultTranslationValues: RichTranslationValues = {
   bold: chunks => <b>{chunks}</b>,
   b: chunks => <b>{chunks}</b>,
 };
+
+/** TIP IDs at or above this value use UKSA Enhanced analysis; below use Standard. */
+export const UKSA_ENHANCED_TIP_EXTERNAL_ID_THRESHOLD = 1_000_000;
+
+export function isUksaEnhancedAnalysisProcess(tipExternalId: string | null | undefined): boolean {
+  const id = Number(tipExternalId);
+  return Number.isFinite(id) && id >= UKSA_ENHANCED_TIP_EXTERNAL_ID_THRESHOLD;
+}
 
 export function createEmailTranslator<NestedKey extends Parameters<typeof createTranslator>[0]['namespace']>({ namespace }: { namespace: NestedKey }) {
   const translator = createTranslator({

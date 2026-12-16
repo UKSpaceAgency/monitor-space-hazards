@@ -9,14 +9,12 @@ type ReentryLocationsAtRiskProps = {
 };
 
 export const ReentryLocationsAtRisk = ({ locations }: ReentryLocationsAtRiskProps) => {
-  if (locations.length === 0) {
-    return null;
-  }
+  const showRisk = locations.length > 1;
 
   return (
     <>
       {locations.map(location => (
-        <LocationRisk key={location.key} location={location} />
+        <LocationRisk key={location.key} location={location} showRisk={showRisk} />
       ))}
     </>
   );

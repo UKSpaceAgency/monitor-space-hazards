@@ -1,12 +1,13 @@
 import { render } from '@react-email/render';
 
 import ReEntryClosedownEmail from '@/emails/re-entry-closedown';
+import { parseReentryEmailDistributionLevel } from '@/utils/reentryEditForm';
 
 export async function POST(
   request: Request,
 ) {
   try {
-    const { event, report, tip, level } = await request.json();
+    const { event, report, tip, level, assessment } = await request.json();
 
     if (!event || !report || !tip) {
       return Response.json({ error: 'Invalid request' }, { status: 400, statusText: 'Invalid request' });
@@ -16,7 +17,8 @@ export async function POST(
       <ReEntryClosedownEmail
         event={event}
         report={report}
-        level={level === 2 ? 2 : 1}
+        level={parseReentryEmailDistributionLevel(level)}
+        assessment={assessment}
         withPlaceholders
       />,
     );

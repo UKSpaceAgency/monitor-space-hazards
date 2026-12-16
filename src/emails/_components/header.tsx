@@ -1,24 +1,25 @@
-import { Heading, Img, Section, Text } from '@react-email/components';
+import { Img, Section, Text } from '@react-email/components';
 
+import { OfficialSensitive } from './official-sensitive';
 import { Separator } from './separator';
 
 type HeaderProps = {
   title?: string;
   subtitle?: string;
   banner?: string;
-  official?: boolean;
   withPlaceholders: boolean;
 };
 
 export const Header = ({ title, subtitle, banner, withPlaceholders }: HeaderProps) => {
   return (
     <Section className="!w-full">
+      <OfficialSensitive />
       <Section className="pb-4 !w-full">
         <Img
           src={withPlaceholders ? '{{NSPOC_LOGO.src}}' : 'https://www.dev.monitor-space-hazards.service.gov.uk/nspoclogo2.png'}
-          width="107"
-          height="50"
-          className="w-[107px] h-[50px]"
+          width="160"
+          height="74"
+          className="w-[160px] h-[74px]"
         />
       </Section>
       {banner && (
@@ -28,17 +29,19 @@ export const Header = ({ title, subtitle, banner, withPlaceholders }: HeaderProp
       )}
       {title && (
         <>
-          <Heading className="text-base m-0">
-            {title}
-          </Heading>
+          {title.split('\n').map(line => (
+            <Text key={line} className="text-sm font-bold m-0">
+              {line}
+            </Text>
+          ))}
           <Separator />
         </>
       )}
       {subtitle && (
         <>
-          <Heading className="text-base m-0">
+          <Text className="text-sm font-bold m-0">
             {subtitle}
-          </Heading>
+          </Text>
           <Separator />
         </>
       )}

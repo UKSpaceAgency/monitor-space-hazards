@@ -14,10 +14,11 @@ export type LayoutProps = {
   isReentryWarning?: boolean;
   eventType?: 'conjunction' | 're-entry' | 'fragmentation';
   shortId?: string;
+  tipExternalId?: string | null;
   afterFooter?: ReactNode;
 } & ComponentProps<'div'>;
 
-export function Layout({ title, subtitle, banner, withPlaceholders, children, isNotification, isShort, isReentryWarning, eventType, shortId, afterFooter }: LayoutProps) {
+export function Layout({ title, subtitle, banner, withPlaceholders, children, isNotification, isShort, isReentryWarning, eventType, shortId, tipExternalId, afterFooter }: LayoutProps) {
   return (
     <Tailwind config={{
       theme: {
@@ -86,7 +87,7 @@ export function Layout({ title, subtitle, banner, withPlaceholders, children, is
           <meta name="supported-color-schemes" content="light" />
         </Head>
         <Body className="bg-white font-sans p-2">
-          <Container>
+          <Container className="mx-auto" width="680" style={{ width: '680px', maxWidth: '680px' }}>
             <Header
               title={title}
               subtitle={subtitle}
@@ -94,7 +95,7 @@ export function Layout({ title, subtitle, banner, withPlaceholders, children, is
               withPlaceholders={withPlaceholders}
             />
             {children}
-            <Footer withPlaceholders={withPlaceholders} isNotification={isNotification} isShort={isShort} isReentryWarning={isReentryWarning} eventType={eventType} shortId={shortId} />
+            <Footer withPlaceholders={withPlaceholders} isNotification={isNotification} isShort={isShort} isReentryWarning={isReentryWarning} eventType={eventType} shortId={shortId} tipExternalId={tipExternalId} />
             {afterFooter}
           </Container>
         </Body>

@@ -1,6 +1,7 @@
 import { render } from '@react-email/render';
 
 import ReEntryEmail from '@/emails/re-entry';
+import { parseReentryEmailDistributionLevel } from '@/utils/reentryEditForm';
 
 export async function POST(
   request: Request,
@@ -11,6 +12,7 @@ export async function POST(
       report,
       tip,
       level,
+      assessment,
       locations_at_risk: locationsAtRisk,
     } = await request.json();
 
@@ -23,7 +25,8 @@ export async function POST(
         event={event}
         report={report}
         tip={tip}
-        level={level === 2 ? 2 : 1}
+        level={parseReentryEmailDistributionLevel(level)}
+        assessment={assessment}
         locationsAtRisk={Array.isArray(locationsAtRisk) ? locationsAtRisk : []}
         withPlaceholders
       />,

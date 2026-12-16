@@ -1,23 +1,25 @@
 import { Section as EmailSection } from '@react-email/components';
 
 import type { TypeReentryEventOut, TypeReentryEventReportOut, TypeTIPOut } from '@/__generated__/data-contracts';
+import type { ReentryEmailDistributionLevel } from '@/utils/reentryEditForm';
 import { getReentryFragmentsRisk } from '@/utils/ReentryRisk';
 
 import { Layout } from './_components/layout';
 import { Map } from './_components/map';
 import { ReentryAssessment } from './_components/re-entry/assessment';
-import { ReentryDamagesAndLiability } from './_components/re-entry/damages-and-liability';
 import { ReentryEventSummary } from './_components/re-entry/event-summary';
 import { ReentryHandlingSpaceDebris } from './_components/re-entry/handling-space-debris';
 import { ReentryLocationsAtRisk } from './_components/re-entry/locations-at-risk';
 import { ReentryObjectInformation } from './_components/re-entry/object-information';
 import { ReentryPotentialImpact } from './_components/re-entry/potential-impact';
 import { ReentryPressAttention } from './_components/re-entry/press-attention';
+import { ReentryRegionsAtRisk } from './_components/re-entry/regions-at-risk';
 import { ReentryUnderstandingThisReport } from './_components/re-entry/understanding-this-report';
 import { Section } from './_components/section';
 import { Subheader } from './_components/subheader';
+import { Text } from './_components/text';
 import type { ReentryLocationAtRisk } from './_utils/reentry-locations';
-import { createEmailTranslator, objectTypeIndex } from './_utils/utils';
+import { createEmailTranslator } from './_utils/utils';
 
 type ReEntryEmailProps = {
   event: TypeReentryEventOut;
@@ -31,22 +33,21 @@ type ReEntryEmailProps = {
    */
   locationsAtRisk?: ReentryLocationAtRisk[];
   /**
-   * Level 1 goes to space operations centres and data partners, Level 2 to the
-   * wider response community. The two differ only in recipients and wording.
+   * Level 1 / Level 2 distribution lists, or null for additional recipients
+   * (level-neutral: executive summary uses _default only).
    */
-  level?: 1 | 2;
+  level?: ReentryEmailDistributionLevel;
+  assessment?: string | null;
 };
 
 const NO_LOCATIONS: ReentryLocationAtRisk[] = [];
 
-function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = NO_LOCATIONS, level = 1 }: ReEntryEmailProps) {
+function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = NO_LOCATIONS, level = null, assessment = null }: ReEntryEmailProps) {
   const t = createEmailTranslator({ namespace: 'Emails' });
 
   const objectName = report.object_name ?? event.object_name ?? '';
-  const objectType = report.object_type ?? event.object_type;
-  const objectTypeLabel = objectType
-    ? objectTypeIndex[objectType as keyof typeof objectTypeIndex] ?? objectType
-    : '';
+  const headingKey = level === 2 ? 'Reentry_alert.heading_warning' : 'Reentry_alert.heading_alert';
+  const heading = [t(headingKey), objectName].filter(Boolean).join('\n');
 
   const risk = getReentryFragmentsRisk({
     fragmentsRisk: event.highest_impact?.highest_risk,
@@ -57,35 +58,44 @@ function ReEntryEmail({ event, report, tip, withPlaceholders, locationsAtRisk = 
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
-      title={`${objectTypeLabel} ${objectName}`.trim()}
+      tipExternalId={report.tip_external_id ?? event.tip_external_id}
+      title={heading}
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >
-      <Subheader risk={risk} />
-      {event.executive_summary_comment && (
-        <ReentryAssessment
-          executiveSummary={event.executive_summary_comment}
-          shortId={event.short_id}
-          showNoLocationsMessage={locationsAtRisk.length === 0}
+      <Subheader
+        risk={risk}
+        notice={level === 1 ? t('Reentry_alert.level_1_notice') : null}
+      />
+      <ReentryAssessment
+        executiveSummary={assessment}
+        shortId={event.short_id}
+        noLocations={locationsAtRisk.length === 0}
+        noImpact={report.impact?.by_nation == null && report.impact?.maritime_and_airspace == null && report.impact?.overseas_territories_and_crown_dependencies == null}
+      />
+      {locationsAtRisk.length > 0 && <ReentryLocationsAtRisk locations={locationsAtRisk} report={report} />}
+      <EmailSection className="!w-full pb-6">
+        <Map src="{{WORLD_MAP.src}}" showLegend className="pb-6" />
+        <ReentryEventSummary
+          event={event}
+          tip={tip}
+          decayEpoch={report.decay_epoch ?? event.decay_epoch}
+          uncertaintyWindow={report.uncertainty_window ?? event.uncertainty_window}
         />
-      )}
-      <ReentryLocationsAtRisk locations={locationsAtRisk} report={report} />
-      <EmailSection className="!w-full pb-8">
-        <ReentryEventSummary event={event} tip={tip} className="pb-6" />
-        <Map src="{{WORLD_MAP.src}}" />
+        <Text className="text-2xs italic mb-0 mt-4">{t('Reentry_alert.reentry_window_help')}</Text>
       </EmailSection>
       <Section title={t('Reentry_alert.additional_object_information_title')}>
-        <ReentryObjectInformation event={event} report={report} withSurvivabilityAndReportNumber />
+        <ReentryObjectInformation event={event} report={report} withSurvivability />
       </Section>
+      <ReentryRegionsAtRisk report={report} />
       <ReentryPotentialImpact report={report} group="uk_mainland" />
       <ReentryPotentialImpact report={report} group="overseas_territories_and_crown_dependencies" />
       <ReentryPotentialImpact report={report} group="maritime_and_airspace" />
       <Section title={t('Reentry_alert.guidance_on_response_title')}>
-        <ReentryDamagesAndLiability damagesLiabilityComment={event.damages_liability_comment} />
-        <ReentryHandlingSpaceDebris event={event} withTopSpacing={Boolean(event.damages_liability_comment)} />
+        <ReentryHandlingSpaceDebris event={event} />
         <ReentryPressAttention pressAttention={event.press_attention_comment} />
       </Section>
-      <ReentryUnderstandingThisReport level={level} />
+      <ReentryUnderstandingThisReport level={level ?? 1} />
     </Layout>
   );
 }

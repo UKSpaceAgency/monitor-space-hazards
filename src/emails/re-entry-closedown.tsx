@@ -1,4 +1,5 @@
 import type { TypeReentryEventOut, TypeReentryEventReportOut } from '@/__generated__/data-contracts';
+import type { ReentryEmailDistributionLevel } from '@/utils/reentryEditForm';
 
 import { Layout } from './_components/layout';
 import { ReentryAssessmentClosed } from './_components/re-entry/assessment-closed';
@@ -6,23 +7,22 @@ import { ReentryObjectInformation } from './_components/re-entry/object-informat
 import { ReentryUnderstandingThisReportClosed } from './_components/re-entry/understanding-this-report-closed';
 import { Section } from './_components/section';
 import { Subheader } from './_components/subheader';
-import { createEmailTranslator, objectTypeIndex } from './_utils/utils';
+import { createEmailTranslator } from './_utils/utils';
 
 type ReEntryEmailProps = {
   event: TypeReentryEventOut;
   report: TypeReentryEventReportOut;
   withPlaceholders: boolean;
-  level?: 1 | 2;
+  /** Level 1 / 2 distribution, or null for additional recipients (_default only). */
+  level?: ReentryEmailDistributionLevel;
+  assessment?: string | null;
 };
 
-function ReEntryClosedownEmail({ event, report, withPlaceholders, level = 1 }: ReEntryEmailProps) {
+function ReEntryClosedownEmail({ event, report, withPlaceholders, level = null, assessment = null }: ReEntryEmailProps) {
   const t = createEmailTranslator({ namespace: 'Emails' });
 
   const objectName = report.object_name ?? event.object_name ?? '';
-  const objectType = report.object_type ?? event.object_type;
-  const objectTypeLabel = objectType
-    ? objectTypeIndex[objectType as keyof typeof objectTypeIndex] ?? objectType
-    : '';
+  const heading = [t('Reentry_alert.heading_confirmed'), objectName].filter(Boolean).join('\n');
 
   const isClosedownKnown = report.alert_type?.includes('closedown_known');
   const isClosedownConfirmed = isClosedownKnown || report.alert_type?.includes('closedown_unknown');
@@ -31,7 +31,8 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = 1 }: R
     <Layout
       eventType="re-entry"
       shortId={event.short_id}
-      title={`${objectTypeLabel} ${objectName}`.trim()}
+      tipExternalId={report.tip_external_id ?? event.tip_external_id}
+      title={heading}
       withPlaceholders={withPlaceholders}
       isReentryWarning
     >
@@ -40,11 +41,15 @@ function ReEntryClosedownEmail({ event, report, withPlaceholders, level = 1 }: R
         title={isClosedownConfirmed ? 'Re-entry confirmed:' : undefined}
         tone={isClosedownKnown ? 'confirmed' : 'closedown'}
       />
-      <ReentryAssessmentClosed event={event} report={report} />
+      <ReentryAssessmentClosed
+        event={event}
+        report={report}
+        executiveSummaryComment={assessment}
+      />
       <Section title={t('Reentry_alert.object_information_title')}>
         <ReentryObjectInformation event={event} report={report} />
       </Section>
-      <ReentryUnderstandingThisReportClosed level={level} shortId={event.short_id} />
+      <ReentryUnderstandingThisReportClosed level={level ?? 1} shortId={event.short_id} />
     </Layout>
   );
 }
@@ -69,6 +74,7 @@ ReEntryClosedownEmail.PreviewProps = {
     licensed_country: 'United States',
     short_id: '1234567890',
     norad_id: '43657',
+    tip_external_id: '68131',
     uk_response_comment: 'Recovery and clean up',
     press_attention_comment: 'Press attention',
     executive_summary_comment: 'Executive summary',
@@ -79,6 +85,7 @@ ReEntryClosedownEmail.PreviewProps = {
   report: {
     alert_type: ['closedown_known'],
     norad_id: '43657',
+    tip_external_id: '68131',
     decay_epoch: '2026-01-08T00:34:00Z',
     uncertainty_window: 1,
     estimated_mass: 2000,

@@ -35,7 +35,8 @@ const ReentryAlertExecutiveSummaryTable = ({ event, report }: ReentryAlertExecut
   {
     header: t('survivability_comment'),
     accessorKey: 'survivability_comment',
-    renderCell: ({ survivability, survivability_comment }) => `${survivability ? `${survivability}. ` : ''}${survivability_comment}`,
+    renderCell: ({ survivability, survivability_comment }) =>
+      [survivability ? `${survivability}.` : null, survivability_comment].filter(Boolean).join(' ') || '-',
   }, {
     header: t('object'),
     accessorKey: 'object_name',

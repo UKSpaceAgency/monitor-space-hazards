@@ -941,7 +941,7 @@
     "content": "<p>This page shows the current distribution status of the alert.</p><p>You can send the alert to additional distribution lists or individual recipients.</p> ",
     "alert_criteria_help": {
       "title": "Distribution lists and conjunction alert criteria",
-      "content": "<h3>Level 1 (Alert) conjunction</h3><p>The criteria for producing a Level 1 (Alert) conjunction is as follows:</p><p>For UK-licensed objects:</p><list><item>Less than 5 days until Time of Closest Approach, and</item><item>More than 0.1% probability of collision, and</item><item>Press interest</item></list><p>For non-UK objects:</p><list><item>Less than 5 days until Time of Closest Approach, and</item><item>Classified as Low Risk or higher, and</item><item>No manoeuvre expected</item></list><p>For all objects:</p><list><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Level 2 (Warning) conjunction</h3><p>The criteria for producing a Level 2 (Warning) conjunction is as follows:</p><p>For UK-licensed objects:</p><list><item>More than 1% probability of collision, and</item><item>No manoeuvre expected</item></list><p>For non-UK objects:</p><list><item>More than 5% probability of collision, and</item><item>No manoeuvre expected, and</item><item>Significant press interest</item></list><p>For all objects:</p><list><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Distribution</h3><p>If this event is classified as a Level 1 (Alert) conjunction, it has been distributed only to key UK Government organisations (for example the National Space Operations Centre, Ministry of Defence and Civil Aviation Authority) and international partners.</p><p>If this report is classified as a Level 2 (Warning) conjunction, it has been distributed only to specific users directly involved in the Government response.</p><p>Please note: distribution lists for Level 1 and Level 2 are separate. Recipients will only receive communications for the level(s) for which they are specifically included.</p>"
+      "content": "<h3>Level 1 (Alert) conjunction</h3><p>The criteria for producing a Level 1 (Alert) conjunction is as follows:</p><p>For UK-licensed objects:</p><list><item>Less than 5 days until Time of Closest Approach, and</item><item>More than 0.1% probability of collision, and</item><item>Press interest</item></list><p>For non-UK objects:</p><list><item>Less than 5 days until Time of Closest Approach, and</item><item>Classified as Low Risk or higher, and</item><item>No manoeuvre expected</item></list><p>For all objects:</p><list><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Level 2 (Warning) conjunction</h3><p>The criteria for producing a Level 2 (Warning) conjunction is as follows:</p><p>For UK-licensed objects:</p><list><item>More than 1% probability of collision, and</item><item>No manoeuvre expected</item></list><p>For non-UK objects:</p><list><item>More than 5% probability of collision, and</item><item>No manoeuvre expected, and</item><item>Significant press interest</item></list><p>For all objects:</p><list><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Distribution</h3><p>If this event is classified as a Level 1 (Alert) conjunction, it has been distributed only to key UK Government organisations (for example the National Space Operations Centre, Ministry of Defence and Civil Aviation Authority) and international partners.</p><p>If this report is classified as a Level 2 (Warning) conjunction, it has been distributed only to specific users directly involved in the Government response.</p><p>Please note: distribution lists for Level 1 and Level 2 are separate. Recipients will only receive communications for the level(s) for which they are specifically included.</p><link>View distribution list</link>."
     }
   },
   "Reentries": {
@@ -979,6 +979,9 @@
     "pdf_title": "Re-entry alert for {objectName} - Report {reportNumber}",
     "pdf_title_closed": "Re-entry alert for {objectName} - Report {reportNumber} (Closed)",
     "report_info": "<p><bold>Report {number}</bold> updated on {time} UTC</p>",
+    "report_snapshot_banner": "You are viewing report {number} as it was uploaded. Changes made later using ‘edit this report’ are not shown. <current>View the current alert</current>.",
+    "download_report_pdf": "Download as PDF",
+    "download_report_pdf_label": "Download {shortId} Report {number} as PDF",
     "accordion": {
       "event_details": "Event details",
       "additional_object_details": "Additional object and orbit details",
@@ -1005,7 +1008,10 @@
       "content": "The National Space Operations Centre is monitoring the upcoming re-entry event involving {commonName} from space into Earth's atmosphere, posing a potential risk to life and property on the ground. The event is assessed as <tag>{fragmentsRisk}</tag> risk, with a {fragmentsProbability} probability of debris impacting the UK. The licensing country is {licensingCountry}. All re-entered debris should be considered as hazardous until proven otherwise.",
       "closed_report": "The National Space Operations Centre has completed monitoring of the re-entry event involving {commonName}, which occurred on {date}. The event was assessed as <tag>{fragmentsRisk}</tag> risk, with a {fragmentsProbability} probability of debris impacting the UK. The licensing country is {licensingCountry}. All re-entered debris should be considered as hazardous until proven otherwise.",
       "locations_at_risk": "Locations at risk",
-      "event_summary": "Event summary"
+      "event_summary": "Event summary",
+      "default_label": "Executive Summary (default)",
+      "level_1_label": "Executive Summary (Level 1 only)",
+      "level_2_label": "Executive Summary (Level 2 only)"
     },
     "Map": {
       "details": {
@@ -1088,7 +1094,7 @@
   },
   "Reentry_alert_edit": {
     "title": "Re-entry alert for {objectName}",
-    "content": "<p>If edits or additions are needed to the automatically generated report, these can be made through free text inputs in the boxes below. Once published, these edits will automatically be added to the relevant event page, and users on the appropriate distribution lists will be notified of the update.</p><p>The below boxes can only process <bold>plain text</bold>. Do not include images or text formatting.</p>",
+    "content": "<p>If edits are needed to the automatically generated report, these can be made through free text inputs in the boxes below. Edits made here will replace the corresponding JSON fields and will be visible on the event page. Users on the appropriate distribution lists will be notified of the update.</p><p>The below boxes can only process <bold>plain text</bold>. Do not include images or text formatting.</p>",
     "review_description": "Free text edits to re-entry event {shortId}",
     "preview": {
       "title": "Preview your edits before publishing",
@@ -1103,7 +1109,7 @@
     "content": "<p>This page shows the current distribution status of the alert/warning.</p>\n<p>You can send the alert to additional distribution lists or individual recipients.</p>",
     "alert_criteria_help": {
       "title": "Distribution lists and re-entry alert criteria",
-      "content": "<h3>Level 1 (Alert) re-entry</h3><p>The criteria for producing a Level 1 (Alert) re-entry is as follows:</p><list><item>Less than 36 hours until re-entry, and one or more of the following:</item><item>Any “large” object in US SATCAT (except designed for demise) with overflights of the UK mainland, and/or</item><item>Any “large” object in US SATCAT (except designed for demise) with more than 0.1% chance of impact in overseas territories, and/or</item><item>Press interest, and/or</item><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Level 2 (Warning) re-entry</h3><p>The criteria for producing a Level 2 (Warning) re-entryis as follows:</p><list><item>Debris likely to survive to the ground, and one or more of the following:</item><item>More than 0.1% chance of impact in the UK (and overseas territories on case by case basis), and/or</item><item>UK-licensed object, and/or</item><item>Significant press interest, and/or</item><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Distribution</h3><p>If this event is classified as a Level 1 (Alert) re-entry, it has been distributed only to key UK Government organisations (for example the National Space Operations Centre, Ministry of Defence and Civil Aviation Authority) and international partners.</p><p>If this report is classified as a Level 2 (Warning) re-entry, it has been distributed only to specific users directly involved in the Government response.</p><p>Please note: distribution lists for Level 1 and Level 2 are separate. Recipients will only receive communications for the level(s) for which they are specifically included.</p>"
+      "content": "<h3>Level 1 (Alert) re-entry</h3><p>The criteria for producing a Level 1 (Alert) re-entry is as follows:</p><list><item>Less than 36 hours until re-entry, and one or more of the following:</item><item>Any “large” object in US SATCAT (except designed for demise) with overflights of the UK mainland, and/or</item><item>Any “large” object in US SATCAT (except designed for demise) with more than 0.1% chance of impact in overseas territories, and/or</item><item>Press interest, and/or</item><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Level 2 (Warning) re-entry</h3><p>The criteria for producing a Level 2 (Warning) re-entryis as follows:</p><list><item>Debris likely to survive to the ground, and one or more of the following:</item><item>More than 0.1% chance of impact in the UK (and overseas territories on case by case basis), and/or</item><item>UK-licensed object, and/or</item><item>Significant press interest, and/or</item><item>Nominated for escalation by the National Space Operations Centre</item></list><h3>Distribution</h3><p>If this event is classified as a Level 1 (Alert) re-entry, it has been distributed only to key UK Government organisations (for example the National Space Operations Centre, Ministry of Defence and Civil Aviation Authority) and international partners.</p><p>If this report is classified as a Level 2 (Warning) re-entry, it has been distributed only to specific users directly involved in the Government response.</p><p>Please note: distribution lists for Level 1 and Level 2 are separate. Recipients will only receive communications for the level(s) for which they are specifically included.</p><link>View distribution list</link>."
     }
   },
   "Activities": {
@@ -1555,6 +1561,7 @@
       "licensing_country": "Licensing country",
       "object_type": "Object type",
       "mass": "Mass (kg)",
+      "object_dimensions": "Object dimensions",
       "manoeuvrable": "Manoeuvrable?",
       "norad_id": "NORAD ID",
       "object_mission": "Object mission"
@@ -2179,13 +2186,15 @@
     "Edit_alert": {
       "type": {
         "exec_summary": "Executive Summary",
-        "executive_summary_comment": "Executive Summary",
+        "executive_summary_comment": "Executive Summary (default)",
+        "executive_summary_comment_level_1": "Executive Summary (Level 1 only)",
+        "executive_summary_comment_level_2": "Executive Summary (Level 2 only)",
         "immediate_response": "Guidance on response",
         "immediate_response_comment": "Guidance on response",
         "guidance_on_response": "Guidance on response",
         "immediate_impact_comment": "Immediate response",
         "recovery_and_clean_up": "Guidance if object impacts UK interests",
-        "damages_liability_comment": "Liability for damages",
+        "damages_liability_comment": "Damages and liability",
         "press_attention": "Press attention",
         "press_attention_comment": "Press attention",
         "immediate_impact": "Immediate impact",
@@ -2207,13 +2216,21 @@
         "hint": "This text will appear next to 'Manoeuvre expected?' "
       },
       "add_to": "Add to `{name}`",
+      "edit": "Edit `{name}`",
       "hint": "This text will appear below the paragraphs which read:",
       "hint_replace": "Editing this will replace the following text:",
       "hint_empty": "No text",
+      "hint_replace_closed_comment": "This text will replace any text submitted via the JSON's 'closed_comment' field. It will appear alongside the 'Closed' flag.",
+      "hint_replace_json_field": "This text will replace any text submitted via the JSON's '{field}' field.",
+      "hint_replace_json_field_level": "This text will replace any text submitted via the JSON's '{field}' field. It will only be visible to users with Level {level} permissions.",
+      "hint_executive_summary_default": "This text will replace any text submitted via the JSON's \"executive_summary_comment_default\" field. It will be visible to all users not on either distribution list, and to Level 1 or Level 2 users if the \"executive_summary_comment_level_1\" or \"executive_summary_comment_level_2\" fields are not filled.",
+      "hint_executive_summary_level_1": "This text will replace any text submitted via the JSON's \"executive_summary_comment_level_1\" field. It will only be visible to users on the Level 1 distribution list. If left unfilled these users will see 'Executive summary' (default) instead.",
+      "hint_executive_summary_level_2": "This text will replace any text submitted via the JSON's \"executive_summary_comment_level_2\" field. It will only be visible to users on the Level 2 distribution list. If left unfilled these users will see 'Executive summary' (default) instead.",
+      "hint_add_uk_response": "This text will appear below the standardised text in the 'Guidance if object impacts UK interests' section. It will replace any text submitted via the JSON's 'uk_response_comment' field.",
       "press_attention_hint": "<p>Include details of any press attention related to this event. Leave blank if there has been no press attention.</p>",
       "closed_comment_hint": "This text will appear alongside the 'Closed' label in emails.",
-      "clear": "Clear `{name}` text box",
-      "review": "Review edit",
+      "clear": "Clear `{name}` text",
+      "review": "Review edits",
       "change": "Change",
       "review_hint": "Check your changes in the table above. Check for any spelling or grammatical errors. You can review how the changes will look in the report by selecting `See final preview` - this will not publish your changes. See final preview",
       "preview": "See final preview",
@@ -2224,7 +2241,7 @@
     "Send_alert": {
       "title": "Send to additional recipients",
       "content": "<p>This page shows you the current distribution status of the {type} and allows you to manually distribute the event to additional recipients.</p><p>If it is not already, you can choose to make the event a Level 2 Warning {type}. You are also able to manually select individual emails to send the event to.</p>",
-      "review_button": "Review",
+      "review_button": "Review selection",
       "Distribution_status": {
         "title": "Current distribution status",
         "using_distribution_lists": "Using distribution lists",
@@ -2234,14 +2251,23 @@
         "priority_alert": "Level 2 (Warning) {type} distribution list",
         "using_individual_emails": "Using individual emails",
         "individually_selected_recipients": "Individually selected recipients",
+        "send_with_level_1_comments": "Send with Level 1 (alert) comments",
+        "send_with_level_2_comments": "Send with Level 2 (warning) comments",
+        "send_with_default_comments": "Send with default comments",
+        "sent_with_level_1_information": "Sent with level 1 (alert) information",
+        "sent_with_level_2_information": "Sent with level 2 (warning) information",
+        "sent_with_default_information": "Sent with default information",
         "sent_to_distribution_list": "Sent to distribution list",
         "not_sent_to_distribution_list": "Not sent to distribution list"
       },
       "Change_distribution": {
         "title": "Choose who to message",
-        "hint": "Select all that apply.",
+        "hint": "Select all that apply. <link>View distribution list</link>.",
         "individually_selected_recipients_hint": "If you wish to send the alert/warning to individual recipients not currently receiving communications, you can do so here.",
-        "individually_selected_recipients_label": "Provide individual email addresses to receive communications about this event in the box below. Separate each email address with a semi-colon."
+        "individually_selected_recipients_label": "Provide individual email addresses to receive communications about this event in the box below. Separate each email address with a semi-colon.",
+        "level_1_recipients_label": "Provide individual email addresses to receive communications containing Level 1 (alert) comments. Separate each email address with a semi-colon.",
+        "level_2_recipients_label": "Provide individual email addresses to receive communications containing Level 2 (warning) comments. Separate each email address with a semi-colon.",
+        "default_recipients_label": "Provide individual email addresses to receive communications containing default comments. Separate each email address with a semi-colon."
       },
       "Review": {
         "title": "Review your alert before sending",
@@ -2250,6 +2276,9 @@
         "make_this_standard": "Send to Level 1 (Alert) {type} distribution list:",
         "make_this_uk_satellites_only": "Send to UK-licensed satellites {type} distribution list:",
         "send_alerts_to_selected_users": "Send alert/warning to selected users:",
+        "send_with_level_1_comments": "Send with Level 1 (alert) comments:",
+        "send_with_level_2_comments": "Send with Level 2 (warning) comments:",
+        "send_with_default_comments": "Send with default comments:",
         "change": "Change",
         "send_alerts": "Send alert/warning",
         "return": "Return to review edits page"
@@ -2384,6 +2413,10 @@
     "Reentry_alert": {
       "title": "{risk} Risk Uncontrolled Re-Entry Alert - Report {reportNumber}",
       "title_closed": "Re-entry Close Down - Report {reportNumber}",
+      "heading_alert": "Uncontrolled Re-Entry Alert",
+      "level_1_notice": "Level 1 Analyst Report: See Guidance for Handling Instructions",
+      "heading_warning": "Uncontrolled Re-Entry Warning",
+      "heading_confirmed": "Re-Entry Confirmed",
       "risk_probabilities_title": "UK Risk Probabilities",
       "event_summary_title": "Event Summary",
       "regions_at_risk_title": "Regions at Risk",
@@ -2392,13 +2425,20 @@
       "additional_object_information_title": "Additional Object Information",
       "event_details_title": "Event Details",
       "banner": "Uncontrolled Re-Entry Warning - Level {level}",
-      "guidance_on_response_title": "Guidance on Response",
+      "guidance_on_response_title": "Handling Advice",
       "other_regions_at_risk_title": "Other Regions At Risk",
+      "reentry_window_help": "Overflight times indicate the approximate time the re-entering object's orbital path passes over, or in close proximity to, the UK, Overseas Territories and Crown Dependencies, UK NAVAREA and UK Flight Information Regions. They are the approximate time(s) at which UK interests could be potentially at risk from the re-entry.",
       "utc_note": "* Coordinated Universal Time (UTC) is 1 hour behind British Summer Time (BST) and the same as Greenwich Mean Time (GMT).",
+      "Regions_at_risk": {
+        "title": "Regions at Risk (Re-entry Over)",
+        "uk_mainland": "UK nation",
+        "maritime_and_airspace": "Airspace and Maritime",
+        "overseas_territories_and_crown_dependencies": "Overseas Territories and Crown Dependencies",
+        "no_regions_affected": "No Regions Affected"
+      },
       "Assessment": {
         "title": "Assessment",
         "placeholder": "An analyst assessment for this report is not yet available.",
-        "no_individual_locations": "Risk to UK interests does not meet the threshold for individual territory reporting",
         "re_entry_location": "Re-Entry Location",
         "time": "Time",
         "uncertainty_window": "Uncertainty Window",
@@ -2413,8 +2453,11 @@
         "probability_of_debris_impact": "Probability of Debris Impact",
         "probability_of_reentry": "Probability of Re-Entry",
         "probability_of_human_casualties": "Probability of Human Casualties",
+        "number_of_overflights": "Number of overflights",
         "overflight_times": "Overflight Times",
-        "no_overflights": "No overflights"
+        "no_overflights": "No overflights",
+        "no_individual_locations": "Risk to UK interests does not meet the threshold for individual territory reporting",
+        "no_impact": "No impact identified"
       },
       "Potential_impact": {
         "by_nation_title": "Potential impact by UK nation",
@@ -2427,23 +2470,24 @@
         "empty": "No {locations} are currently at risk."
       },
       "Understanding_this_report": {
-        "title": "Understanding This Report",
+        "title": "Understanding this Report",
         "risk_calculations_title": "Risk Calculations and Percentages",
         "risk_calculations_content": "<p>Percentages (for UK, Crown Dependencies, UK Overseas Territories, UK NAVAREA and UK FIRs) refer to the percentage probability of the object re-entering, or depositing debris, over or in the named area.</p>",
-        "overflights_title": "Overflights and debris fields",
-        "overflights_content": "<p>Overflight times indicate the approximate time the re-entering object's orbital path passes over, or in close proximity to, the location above. They are the approximate time(s) at which the above location could be potentially at risk from the re-entry.</p><p>Debris fields show the area where one or more debris fragments could fall based on enhanced UKSA modelling.</p>",
+        "overflights_title": "Debris Fields",
+        "overflights_content": "<p>The mapping displays potential debris fields based on enhanced modelling, rather than overflights, to help better represent potential risk to UK interests.</p>",
         "alert_title_level_1": "Level 1 Alert",
         "alert_content_level_1": "<p>This report is a Level 1 Alert. It is intended primarily for space operations centres and data partners. Events that reach a threshold to be notified to response partners across UK Government are handled separately. This report should not be forwarded without permission.</p>",
         "warning_title_level_2": "Level 2 Warning",
         "warning_content_level_2": "<p>This report is a Level 2 Warning. This report should not be forwarded without permission.</p>"
       },
       "Understanding_this_report_closed": {
-        "title": "Understanding This Report",
-        "overflights_title": "Overflights and debris fields",
-        "overflights_content": "<p>Overflight times indicate the approximate time the re-entering object's orbital path passes over, or in close proximity to, the location above. They are the approximate time(s) at which the above location could be potentially at risk from the re-entry.</p><p>Debris fields show the area where one or more debris fragments could fall based on enhanced UKSA modelling.</p>",
-        "alert_title": "Level {level} Alert",
+        "title": "Understanding this Report",
+        "overflights_title": "Debris Fields",
+        "overflights_content": "<p>The mapping displays potential debris fields based on enhanced modelling, rather than overflights, to help better represent potential risk to UK interests.</p>",
+        "alert_title_level_1": "Level 1 Alert",
         "alert_content_level_1": "<p>This report is a Level 1 Alert. It is intended primarily for space operations centres and data partners. Events that reach a threshold to be notified to response partners across UK Government are handled separately. This report should not be forwarded without permission.</p>",
-        "alert_content_level_2": "<p>This report is a Level 2 Alert. It is intended for response partners across UK Government, and is issued when an event reaches the threshold for wider notification. This report should not be forwarded without permission.</p>",
+        "warning_title_level_2": "Level 2 Warning",
+        "warning_content_level_2": "<p>This report is a Level 2 Warning. This report should not be forwarded without permission.</p>",
         "more_information": "<p>More information about this report can be found at <link>Monitor Space Hazards - GOV.UK</link></p>"
       },
       "Risk_probabilities": {
@@ -2469,6 +2513,10 @@
         "width": "Width",
         "licensing_country": "Licensing Country",
         "expected_survivability": "Expected Survivability to Ground",
+        "span": "Span",
+        "inclination": "Inclination",
+        "apogee": "Apogee",
+        "perigee": "Perigee",
         "report_number": "Report Number"
       },
       "Event_details": {
@@ -2497,8 +2545,8 @@
         "title": "Damages and Liability"
       },
       "Handling_space_debris": {
-        "title": "Handling Space Debris",
-        "content": "<p>If space debris survives to the ground, it should be considered hazardous until proven otherwise. Debris must not be disposed of or given to the public. Standard hazardous materials (hazmat) response procedures, such as testing by the fire service, should be followed. Existing local plans for a Chemical, Biological, Radiological and Nuclear (CBRN) incident or a plane crash should also be implemented.</p><p>The most well-known hazardous substances found in rockets and satellites include:</p><list><item><hydrazine>Hydrazine</hydrazine></item><item><kerosene>Kerosene</kerosene></item></list><p>The National Space Operations Centre must be informed immediately of any space debris sightings via:</p><list><item><email>NSpOCIncidents@ukspaceagency.gov.uk</email></item><item><email>Resilience@ukspaceagency.gov.uk</email></item><item><email>OrbitalAnalysts@ukspaceagency.gov.uk</email></item></list>"
+        "title": "Hazardous Materials",
+        "content": "<p>Space debris can be hazardous and may contain materials that pose a serious risk to health. All re-entered debris should be considered as hazardous until proven otherwise. The most well-known hazardous substances found in rockets and satellites include <hydrazine>Hydrazine</hydrazine> and <kerosene>Kerosene</kerosene>.</p><p>If space debris survives to the ground, it should be considered hazardous until proven otherwise. Debris must not be disposed of or given to the public. Standard hazardous materials (hazmat) response procedures, such as testing by the fire service, should be followed.</p>"
       },
       "Public_guidance_on_space_debris": {
         "title": "Public Guidance on Space Debris",
@@ -2666,6 +2714,8 @@
       "content_notification": "<p>For assistance in managing an incident, or for more information, please contact our Operations, Analysis and Response Team:</p><button>Operations Support</button><p>Or email us: <nspocemail>NSPOCincidents@ukspaceagency.gov.uk</nspocemail> and <orbitalemail>OrbitalAnalysts@ukspaceagency.gov.uk</orbitalemail>.</p><p><contact>Additional contact details</contact> are available via <contact>Monitor Space Hazards</contact>. Monitor Space Hazards is a service provided by the UK Space Agency via the National Space Operations Centre.</p>",
       "content_short": "<p>Please direct any questions about this event to <nspocemail>nspoc@ukspaceagency.gov.uk</nspocemail></p><p>Monitor Space Hazards is a service provided by the UK Space Agency through the National Space Operations Centre.</p>",
       "content_reentry": "<p>For urgent enquiries about this event, email <nspocemail>NSPOCincidents@ukspaceagency.gov.uk</nspocemail>.</p><p>We welcome your feedback and ideas to improve future reports. If you're not signed up to <link>Monitor Space Hazards - GOV.UK</link> and would like access to the service, please contact us.</p><p>Sign in to view analysis and additional information: <link>Monitor Space Hazards - GOV.UK</link></p>",
+      "analysis_process_standard": "Analysis process used for generating this report: <bold>Standard</bold>",
+      "analysis_process_uksa_enhanced": "Analysis process used for generating this report: <bold>UKSA Enhanced</bold>",
       "service_note": "Monitor Space Hazards is a service provided by the UK Space Agency via the National Space Operations Centre."
     }
   },
@@ -2784,7 +2834,7 @@
     "content": "<p>This page shows the current distribution status.</p>\n<p>You can send the event to additional distribution lists or individual recipients.</p>",
     "alert_criteria_help": {
       "title": "Distribution lists and fragmentation criteria",
-      "content": "<h3>Level 1 (Alert) fragmentation</h3><p>The criteria for producing a Level 1 (Alert) fragmentation are as follows:</p><list><item>The event involves a UK satellite, and/or</item><item>The event generates more than 50 pieces of debris and presents a high risk to UK licensed objects or human spaceflight, and/or</item><item>The event is likely to generate press interest</item></list><h3>Distribution</h3><p>If this report is classified as a Level 1 (Alert) fragmentation, it has been distributed only to key UK Government organisations (for example the National Space Operations Centre, Ministry of Defence and Civil Aviation Authority) and international partners.</p><p>In addition to the Level 1 (Alert) distribution, the following teams are notified in specific circumstances:</p><list><item>If the licensing country is the UK: Department for Science, Innovation and Technology</item><item>If there is a potential risk to the International Space Station: UK Space Agency Exploration team</item></list>"
+      "content": "<h3>Level 1 (Alert) fragmentation</h3><p>The criteria for producing a Level 1 (Alert) fragmentation are as follows:</p><list><item>The event involves a UK satellite, and/or</item><item>The event generates more than 50 pieces of debris and presents a high risk to UK licensed objects or human spaceflight, and/or</item><item>The event is likely to generate press interest</item></list><h3>Distribution</h3><p>If this report is classified as a Level 1 (Alert) fragmentation, it has been distributed only to key UK Government organisations (for example the National Space Operations Centre, Ministry of Defence and Civil Aviation Authority) and international partners.</p><p>In addition to the Level 1 (Alert) distribution, the following teams are notified in specific circumstances:</p><list><item>If the licensing country is the UK: Department for Science, Innovation and Technology</item><item>If there is a potential risk to the International Space Station: UK Space Agency Exploration team</item></list><link>View distribution list</link>."
     }
   }
 }
