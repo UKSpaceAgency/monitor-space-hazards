@@ -9,11 +9,11 @@ import { Text } from '../_components/text';
 // Matches the GOV.UK tag colours used on the website (see riskClasses in src/utils/Tags.tsx)
 export const riskColours = {
   'No': {
-    background: '#cecece',
+    background: '#f2f2f2',
     text: '#0b0c0c',
   },
   'None': {
-    background: '#cecece',
+    background: '#f2f2f2',
     text: '#0b0c0c',
   },
   'Pending': {

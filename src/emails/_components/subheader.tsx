@@ -6,7 +6,7 @@ import { riskColours } from '../_utils/utils';
 
 const styles = {
   closedown: {
-    background: '#e5e6e7',
+    background: '#f2f2f2',
     text: '#282d30',
   },
   confirmed: {

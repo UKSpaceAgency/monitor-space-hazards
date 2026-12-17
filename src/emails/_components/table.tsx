@@ -36,6 +36,10 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
                 }
               : {};
 
+            const width = cellsLength === 2
+              ? (isFirstColumn ? FIRST_COLUMN_WIDTH : OTHER_COLUMN_WIDTH)
+              : `${100 / cellsLength}%`;
+
             return (
               <Column
                 key={cellIndex}
@@ -47,12 +51,8 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
                 })}
                 style={{
                   ...riskStyle,
-                  ...(cellsLength === 2
-                    ? {
-                        width: isFirstColumn ? FIRST_COLUMN_WIDTH : OTHER_COLUMN_WIDTH,
-                        whiteSpace: isFirstColumn ? 'nowrap' : undefined,
-                      }
-                    : undefined),
+                  width,
+                  whiteSpace: cellsLength === 2 && isFirstColumn ? 'nowrap' : undefined,
                 }}
               >
                 {cell ?? 'Unknown'}
