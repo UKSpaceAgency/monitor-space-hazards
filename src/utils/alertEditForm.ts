@@ -101,6 +101,39 @@ export const getCommentString = (
   return null;
 };
 
+export const getExecutiveSummaryForDisplay = ({
+  comment,
+  levels,
+  showAllLevels,
+}: {
+  comment?: string | null | TypeLevelledComment;
+  levels?: TypeLevelledCommentOut | null;
+  showAllLevels: boolean;
+}): string | null => {
+  const displayText = (value: unknown): string | null => {
+    const text = getCommentString(value);
+    return text && text.trim() ? text : null;
+  };
+
+  const defaultText = displayText(levels) ?? (levels ? null : displayText(comment));
+  const levelTexts = [levels?.level_1, levels?.level_2]
+    .map(displayText)
+    .filter((text): text is string => Boolean(text));
+
+  if (showAllLevels) {
+    const texts = [defaultText, ...levelTexts].filter((text): text is string => Boolean(text));
+    return texts.length > 0 ? texts.join('\n\n') : displayText(comment);
+  }
+
+  // Non-editors only receive the levels they hold from the API; any visible level text
+  // replaces the default, otherwise the default (or resolved comment) is shown.
+  if (levelTexts.length > 0) {
+    return levelTexts.join('\n\n');
+  }
+
+  return defaultText ?? displayText(comment);
+};
+
 export const getCommentLevel = (
   value: unknown,
   level: 'level_1' | 'level_2',

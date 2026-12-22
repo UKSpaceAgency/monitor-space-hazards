@@ -4,11 +4,13 @@ import type { ReactNode } from 'react';
 
 import { getConjunctionReports } from '@/actions/getConjunctionReports';
 import getConjunctionUniqueEvent from '@/actions/getConjunctionUniqueEvent';
+import { getSession } from '@/actions/getSession';
 import { dayjs, FORMAT_DATE_TIME_FULL_MONTH, FORMAT_FULL_DATE } from '@/libs/Dayjs';
 import Tag from '@/ui/tag/tag';
 import type { ConjunctionAlertEditFormValues } from '@/utils/alertEditForm';
-import { getCommentString } from '@/utils/alertEditForm';
+import { getCommentString, getExecutiveSummaryForDisplay } from '@/utils/alertEditForm';
 import { isClosedownAlertType } from '@/utils/AlertType';
+import { isAgencyApprover } from '@/utils/Roles';
 
 import { ContentNavigation } from '../ContentNavigation';
 import { ConjunctionAlertAccordion } from './ConjunctionAlertAccordion';
@@ -26,6 +28,7 @@ const ConjunctionAlertPage = async ({ shortId, searchParams, footer }: Conjuncti
   const t = await getTranslations('Conjunction_alert');
   const event = await getConjunctionUniqueEvent(shortId);
   const reports = await getConjunctionReports({ shortId, show_only_active: false });
+  const session = await getSession();
   const title = t('title', { primaryObject: event.primary_object_common_name, secondaryObject: event.secondary_object_common_name });
 
   const lastReport = reports[reports.length - 1];
@@ -41,7 +44,11 @@ const ConjunctionAlertPage = async ({ shortId, searchParams, footer }: Conjuncti
         ?? event.executive_summary_comment_levels
         ?? event.executive_summary_comment,
       )
-    : event.executive_summary_comment;
+    : getExecutiveSummaryForDisplay({
+        comment: event.executive_summary_comment,
+        levels: event.executive_summary_comment_levels,
+        showAllLevels: isAgencyApprover(session?.user.role),
+      });
   const previewLevel1 = isPreview
     ? (searchParams?.executive_summary_comment_level_1?.trim()
       || event.executive_summary_comment_levels?.level_1

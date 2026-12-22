@@ -4,9 +4,11 @@ import type { ReactNode } from 'react';
 
 import { getFragmentationEvent } from '@/actions/getFragmentationEvent';
 import { getFragmentationReportsLatest } from '@/actions/getFragmentationReportsLatest';
+import { getSession } from '@/actions/getSession';
 import { dayjs, FORMAT_DATE_TIME_FULL_MONTH, FORMAT_FULL_DATE_TIME } from '@/libs/Dayjs';
 import type { FragmentationAlertEditFormValues } from '@/utils/alertEditForm';
-import { getCommentString } from '@/utils/alertEditForm';
+import { getCommentString, getExecutiveSummaryForDisplay } from '@/utils/alertEditForm';
+import { isAgencyApprover } from '@/utils/Roles';
 
 import { ContentNavigation } from '../ContentNavigation';
 import { FragmentationAccordion } from './FragmentationAccordion';
@@ -24,13 +26,14 @@ const FragmentationPage = async ({ shortId, searchParams, footer }: Fragmentatio
   const t = await getTranslations('Fragmentation');
   const event = await getFragmentationEvent(shortId);
   const report = await getFragmentationReportsLatest(shortId);
+  const session = await getSession();
 
   if (!event || !report) {
     notFound();
   }
 
   // Preview-only: show default + Level 1 / Level 2 overrides with labels.
-  // Everywhere else (alert page, email) uses the shared executive_summary_comment.
+  // Everywhere else show the levelled comments visible to the current user.
   const isPreview = Boolean(searchParams);
   const executiveSummaryComment = isPreview
     ? getCommentString(
@@ -38,7 +41,11 @@ const FragmentationPage = async ({ shortId, searchParams, footer }: Fragmentatio
         ?? event.executive_summary_comment_levels
         ?? event.executive_summary_comment,
       )
-    : event.executive_summary_comment;
+    : getExecutiveSummaryForDisplay({
+        comment: event.executive_summary_comment,
+        levels: event.executive_summary_comment_levels,
+        showAllLevels: isAgencyApprover(session?.user.role),
+      });
   const previewLevel1 = isPreview
     ? (searchParams?.executive_summary_comment_level_1?.trim()
       || event.executive_summary_comment_levels?.level_1
