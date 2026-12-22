@@ -166,9 +166,10 @@ const ReentryAlertMap = ({ reentryId, reportId, overflightTime, detailsTitle, de
                       <Layer {...regionLayer(region)} slot="bottom" />
                     </Source>
                   ))}
-              {flightpaths && flightpaths.map(index => (
+              {sourceUrl && flightpaths.map(index => (
                 <Source
                   key={`FLIGHTPATH-${index}`}
+                  id={`FLIGHTPATH-${index}`}
                   type="geojson"
                   data={`${sourceUrl}/${reportId}-overflight_features_${index}.geojson`}
                 >
@@ -178,8 +179,13 @@ const ReentryAlertMap = ({ reentryId, reportId, overflightTime, detailsTitle, de
                   />
                 </Source>
               ))}
-              {flightpaths.map(index => (
-                <Source key={`FRAGMENT-${index}`} type="geojson" data={`${sourceUrl}/${reportId}-fragment_features_${index}.geojson`}>
+              {sourceUrl && flightpaths.map(index => (
+                <Source
+                  key={`FRAGMENT-${index}`}
+                  id={`FRAGMENT-${index}`}
+                  type="geojson"
+                  data={`${sourceUrl}/${reportId}-fragment_features_${index}.geojson`}
+                >
                   <Layer
                     {...fragmentsCircleStyle(index, types.includes('FRAGMENT') && flightpaths.includes(index))}
                     slot="middle"
