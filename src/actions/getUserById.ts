@@ -1,14 +1,14 @@
 'use server';
 
+import type { TypeUserOut } from '@/__generated__/data-contracts';
 import Api from '@/libs/Api';
 
-export async function getUsersById(id: string) {
-  const { data } = await Api.getUsers();
-  const user = data.find(user => user.id === id);
+export async function getUsersById(id: string): Promise<TypeUserOut> {
+  const { data } = await Api.getUsersUserId(id);
 
-  if (!user) {
-    throw new Error('Cannot find this user!');
-  }
-
-  return user;
-};
+  return {
+    ...data,
+    id: data.id ?? id,
+    is_active: data.is_active ?? true,
+  };
+}
