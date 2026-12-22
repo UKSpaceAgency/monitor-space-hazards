@@ -67,7 +67,7 @@ const ConjunctionAlertExecutiveSummaryTable = ({ report, manoeuvreComment }: Con
     cellProps: { className: 'pl-10' },
     accessorKey: 'primary_object_mass',
   }, {
-    header: t('object_dimensions'),
+    header: t('hard_body_radius'),
     cellProps: { className: 'pl-10' },
     accessorKey: 'primary_object_hbr',
   }, {
@@ -102,7 +102,7 @@ const ConjunctionAlertExecutiveSummaryTable = ({ report, manoeuvreComment }: Con
     cellProps: { className: 'pl-10' },
     accessorKey: 'secondary_object_mass',
   }, {
-    header: t('object_dimensions'),
+    header: t('hard_body_radius'),
     cellProps: { className: 'pl-10' },
     accessorKey: 'secondary_object_hbr',
   }, {
