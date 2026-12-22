@@ -8,12 +8,22 @@ type FragmentationEventDetailsProps = {
   report: TypeFragmentationReportOut;
 } & ComponentProps<'table'>;
 
+/** Wide enough for labels like "Object and orbit details". */
+const FIRST_COLUMN_WIDTH = '50%';
+const OTHER_COLUMN_WIDTH = '50%';
+const WITH_SECONDARY_OBJECT_COLUMN_WIDTH = '25%';
+
 export const FragmentationEventDetails = ({ report, ...props }: FragmentationEventDetailsProps) => {
   const t = createEmailTranslator({ namespace: 'Emails.Fragmentation.Event_details' });
 
-  const haveSecondaryObject = report.secondary_object_common_name && report.secondary_object_common_name !== null;
+  const haveSecondaryObject = Boolean(
+    report.secondary_object_common_name && report.secondary_object_common_name !== null,
+  );
 
-  const columnsWidth = haveSecondaryObject ? 'w-1/3' : 'w-1/2';
+  const firstColumnWidth = FIRST_COLUMN_WIDTH;
+  const otherColumnWidth = haveSecondaryObject
+    ? WITH_SECONDARY_OBJECT_COLUMN_WIDTH
+    : OTHER_COLUMN_WIDTH;
 
   const data = [
     [t('object'), report.primary_object_common_name, report.secondary_object_common_name],
@@ -31,9 +41,26 @@ export const FragmentationEventDetails = ({ report, ...props }: FragmentationEve
       <Row
         className="text-sm !w-full"
       >
-        <Column className={`${columnsWidth} px-2 py-1 font-bold`}>{t('object_and_orbit_details')}</Column>
-        <Column className={`font-bold ${columnsWidth} px-2 py-1`}>{t('primary')}</Column>
-        {haveSecondaryObject && <Column className={`font-bold ${columnsWidth} px-2 py-1`}>{t('secondary')}</Column>}
+        <Column
+          className="px-2 py-1 text-sm font-bold align-top"
+          style={{ width: firstColumnWidth }}
+        >
+          {t('object_and_orbit_details')}
+        </Column>
+        <Column
+          className="px-2 py-1 text-sm font-bold align-top"
+          style={{ width: otherColumnWidth }}
+        >
+          {t('primary')}
+        </Column>
+        {haveSecondaryObject && (
+          <Column
+            className="px-2 py-1 text-sm font-bold align-top"
+            style={{ width: otherColumnWidth }}
+          >
+            {t('secondary')}
+          </Column>
+        )}
       </Row>
       {data.map(([header, primary, secondary]) => {
         return (
@@ -41,12 +68,23 @@ export const FragmentationEventDetails = ({ report, ...props }: FragmentationEve
             key={header}
             className="text-sm !w-full"
           >
-            <Column className={`font-bold ${columnsWidth} px-2 py-1`}>{header}</Column>
-            <Column className={`${columnsWidth} px-2 py-1`}>
+            <Column
+              className="px-2 py-1 text-sm font-bold align-top"
+              style={{ width: firstColumnWidth }}
+            >
+              {header}
+            </Column>
+            <Column
+              className="px-2 py-1 text-sm align-top"
+              style={{ width: otherColumnWidth }}
+            >
               {primary}
             </Column>
             {haveSecondaryObject && (
-              <Column className={`${columnsWidth} px-2 py-1`}>
+              <Column
+                className="px-2 py-1 text-sm align-top"
+                style={{ width: otherColumnWidth }}
+              >
                 {secondary}
               </Column>
             )}
