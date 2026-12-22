@@ -2,10 +2,11 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
-import type { TypeFragmentationEventPatch } from '@/__generated__/data-contracts';
 import { getFragmentationEvent } from '@/actions/getFragmentationEvent';
 import { getFragmentationReportsLatest } from '@/actions/getFragmentationReportsLatest';
 import { dayjs, FORMAT_DATE_TIME_FULL_MONTH, FORMAT_FULL_DATE_TIME } from '@/libs/Dayjs';
+import type { FragmentationAlertEditFormValues } from '@/utils/alertEditForm';
+import { getCommentString } from '@/utils/alertEditForm';
 
 import { ContentNavigation } from '../ContentNavigation';
 import { FragmentationAccordion } from './FragmentationAccordion';
@@ -15,7 +16,7 @@ import { FragmentationNextUpdate } from './FragmentationNextUpdate';
 
 type FragmentationPageProps = {
   shortId: string;
-  searchParams?: TypeFragmentationEventPatch;
+  searchParams?: FragmentationAlertEditFormValues;
   footer?: ReactNode;
 };
 
@@ -27,6 +28,28 @@ const FragmentationPage = async ({ shortId, searchParams, footer }: Fragmentatio
   if (!event || !report) {
     notFound();
   }
+
+  // Preview-only: show default + Level 1 / Level 2 overrides with labels.
+  // Everywhere else (alert page, email) uses the shared executive_summary_comment.
+  const isPreview = Boolean(searchParams);
+  const executiveSummaryComment = isPreview
+    ? getCommentString(
+        searchParams?.executive_summary_comment
+        ?? event.executive_summary_comment_levels
+        ?? event.executive_summary_comment,
+      )
+    : event.executive_summary_comment;
+  const previewLevel1 = isPreview
+    ? (searchParams?.executive_summary_comment_level_1?.trim()
+      || event.executive_summary_comment_levels?.level_1
+      || null)
+    : null;
+  const previewLevel2 = isPreview
+    ? (searchParams?.executive_summary_comment_level_2?.trim()
+      || event.executive_summary_comment_levels?.level_2
+      || null)
+    : null;
+
   return (
     <div>
       <h1 className="govuk-heading-xl">
@@ -35,7 +58,14 @@ const FragmentationPage = async ({ shortId, searchParams, footer }: Fragmentatio
       </h1>
       <ContentNavigation className="mb-8" />
       {t.rich('report_info', { number: event.report_number?.toString(), time: dayjs(event.created_at).format(FORMAT_DATE_TIME_FULL_MONTH) })}
-      <FragmentationExecutiveSummary event={event} report={report} execSummaryComment={searchParams?.executive_summary_comment ?? event.executive_summary_comment} />
+      <FragmentationExecutiveSummary
+        event={event}
+        report={report}
+        execSummaryComment={executiveSummaryComment}
+        execSummaryCommentLevel1={previewLevel1}
+        execSummaryCommentLevel2={previewLevel2}
+        isPreview={isPreview}
+      />
       <FragmentationNextUpdate shortId={shortId} />
       <FragmentationAccordion event={event} report={report} searchParams={searchParams} />
       {footer || <FragmentationButtons title={t('title', { object: `${event.primary_object_common_name} ${event.secondary_object_common_name ? `vs ${event.secondary_object_common_name}` : ''}` })} />}

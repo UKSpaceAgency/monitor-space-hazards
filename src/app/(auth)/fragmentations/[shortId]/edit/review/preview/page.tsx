@@ -1,18 +1,18 @@
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import type { TypeFragmentationEventPatch } from '@/__generated__/data-contracts';
 import { getFragmentationEvent } from '@/actions/getFragmentationEvent';
 import { getSession } from '@/actions/getSession';
 import { patchFragmentationEvent } from '@/actions/patchFragmentationEvent';
 import { EventAlertPublish } from '@/components/event-alert-edit/EventAlertPublish';
 import { FragmentationPage } from '@/components/fragmentation/FragmentationPage';
 import NotificationBanner from '@/ui/notification-banner/notification-banner';
+import type { FragmentationAlertEditFormValues } from '@/utils/alertEditForm';
 import { isAgencyApproverOrSuperuser } from '@/utils/Roles';
 
 type PageProps = {
   params: Promise<{ shortId: string }>;
-  searchParams: Promise<TypeFragmentationEventPatch>;
+  searchParams: Promise<FragmentationAlertEditFormValues>;
 };
 
 export async function generateMetadata(props: PageProps) {

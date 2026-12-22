@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl';
 
-import type { TypeFragmentationEvent, TypeFragmentationEventPatch, TypeFragmentationReportOut } from '@/__generated__/data-contracts';
+import type { TypeFragmentationReportOut } from '@/__generated__/data-contracts';
 import Accordion from '@/ui/accordion/accordion';
+import type { FragmentationAlertEditEvent, FragmentationAlertEditFormValues } from '@/utils/alertEditForm';
 
 import { FragmentationHistoryDataTable } from './data-table/FragmentationHistoryDataTable';
 import { ActualFragmentData } from './FragmentationActualFragmentData';
@@ -15,9 +16,9 @@ import { FragmentationPressAttention } from './FragmentationPressAttention';
 import { FragmentationRiskThresholds } from './FragmentationRiskThresholds';
 
 type FragmentationAccordionProps = {
-  event: TypeFragmentationEvent;
+  event: FragmentationAlertEditEvent;
   report: TypeFragmentationReportOut;
-  searchParams?: TypeFragmentationEventPatch;
+  searchParams?: FragmentationAlertEditFormValues;
 };
 
 const FragmentationAccordion = ({
