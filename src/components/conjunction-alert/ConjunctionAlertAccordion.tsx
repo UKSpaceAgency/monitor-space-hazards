@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl';
 
-import type { TypeConjunctionReportOut, TypeUniqueEventOut, TypeUniqueEventUpdateTextFieldsIn } from '@/__generated__/data-contracts';
+import type { TypeConjunctionReportOut, TypeUniqueEventOut } from '@/__generated__/data-contracts';
 import Accordion from '@/ui/accordion/accordion';
+import type { ConjunctionAlertEditFormValues } from '@/utils/alertEditForm';
 
 import { ConjunctionAlertAdditionalEventDetails } from './ConjunctionAlertAdditionalEventDetails';
 import { ConjunctionAlertAdditionalRisk } from './ConjunctionAlertAdditionalRisk';
@@ -18,7 +19,7 @@ type ConjunctionAlertAccordionProps = {
   event: TypeUniqueEventOut;
   report: TypeConjunctionReportOut;
   reports?: TypeConjunctionReportOut[];
-  searchParams?: TypeUniqueEventUpdateTextFieldsIn;
+  searchParams?: ConjunctionAlertEditFormValues;
 };
 
 const ConjunctionAlertAccordion = ({

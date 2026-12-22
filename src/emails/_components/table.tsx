@@ -11,8 +11,8 @@ type TableProps = {
 } & ComponentProps<'table'>;
 
 /** Wide enough for labels like "Overseas Territories and Crown Dependencies". */
-const FIRST_COLUMN_WIDTH = '58%';
-const OTHER_COLUMN_WIDTH = '42%';
+const FIRST_COLUMN_WIDTH = '50%';
+const FIRST_COLUMN_WIDTH_PERCENT = 50;
 
 export const Table = ({ data, striped, ...props }: TableProps) => {
   const cellsLength = data[0]?.length ?? 2;
@@ -36,9 +36,9 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
                 }
               : {};
 
-            const width = cellsLength === 2
-              ? (isFirstColumn ? FIRST_COLUMN_WIDTH : OTHER_COLUMN_WIDTH)
-              : `${100 / cellsLength}%`;
+            const width = isFirstColumn
+              ? FIRST_COLUMN_WIDTH
+              : `${(100 - FIRST_COLUMN_WIDTH_PERCENT) / Math.max(cellsLength - 1, 1)}%`;
 
             return (
               <Column
@@ -52,7 +52,6 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
                 style={{
                   ...riskStyle,
                   width,
-                  whiteSpace: cellsLength === 2 && isFirstColumn ? 'nowrap' : undefined,
                 }}
               >
                 {cell ?? 'Unknown'}

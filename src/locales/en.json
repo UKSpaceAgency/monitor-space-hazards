@@ -851,7 +851,10 @@
       "email_title": "Event Information:",
       "content": "The National Space Operations Centre is monitoring the close approach of two objects, <primaryObjectUrl>{primaryObject}</primaryObjectUrl> and <secondaryObjectUrl>{secondaryObject}</secondaryObjectUrl>. A collision could damage the objects involved, limiting or eliminating their capability, as well as releasing new fragments, which would increase the risk of future collisions for other objects. This event is assessed as <tag>{risk}</tag> risk, with a {collisionProbability} probability of collision (PoC).",
       "closed_report": "The National Space Operations Centre has completed monitoring of the conjunction event involving <primaryObjectUrl>{primaryObject}</primaryObjectUrl> and <secondaryObjectUrl>{secondaryObject}</secondaryObjectUrl>, which occurred on {date}. The event was assessed as <tag>{risk}</tag> risk, with a {collisionProbability} probability of collision (PoC).",
-      "see_further_information": "<p>See <link>Further information</link> for more detail on methodology used in this report.</p>"
+      "see_further_information": "<p>See <link>Further information</link> for more detail on methodology used in this report.</p>",
+      "default_label": "Executive Summary (default)",
+      "level_1_label": "Executive Summary (Level 1 only)",
+      "level_2_label": "Executive Summary (Level 2 only)"
     },
     "Next_update": {
       "title": "Next update",
@@ -1561,7 +1564,7 @@
       "licensing_country": "Licensing country",
       "object_type": "Object type",
       "mass": "Mass (kg)",
-      "object_dimensions": "Object dimensions",
+      "hard_body_radius": "Hard Body Radius",
       "manoeuvrable": "Manoeuvrable?",
       "norad_id": "NORAD ID",
       "object_mission": "Object mission"
@@ -2192,7 +2195,7 @@
         "immediate_response": "Guidance on response",
         "immediate_response_comment": "Guidance on response",
         "guidance_on_response": "Guidance on response",
-        "immediate_impact_comment": "Immediate response",
+        "immediate_impact_comment": "Immediate impact",
         "recovery_and_clean_up": "Guidance if object impacts UK interests",
         "damages_liability_comment": "Damages and liability",
         "press_attention": "Press attention",
@@ -2757,7 +2760,10 @@
     "Executive_summary": {
       "title": "Event summary",
       "content": "The event is assessed as <tag>{risk}</tag> risk.",
-      "see_further_information": "<p>See <link>Further information</link> for more detail on methodology used in this report and the organisations that have been sent this alert.</p>"
+      "see_further_information": "<p>See <link>Further information</link> for more detail on methodology used in this report and the organisations that have been sent this alert.</p>",
+      "default_label": "Executive Summary (default)",
+      "level_1_label": "Executive Summary (Level 1 only)",
+      "level_2_label": "Executive Summary (Level 2 only)"
     },
     "Next_update": {
       "title": "Next update",

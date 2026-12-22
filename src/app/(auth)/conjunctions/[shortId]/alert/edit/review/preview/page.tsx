@@ -1,18 +1,18 @@
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import type { TypeUniqueEventUpdateTextFieldsIn } from '@/__generated__/data-contracts';
 import getConjunctionUniqueEvent from '@/actions/getConjunctionUniqueEvent';
 import { getSession } from '@/actions/getSession';
 import { patchConjunctionUniqueEvent } from '@/actions/patchConjunctionUniqueEvent';
 import { ConjunctionAlertPage } from '@/components/conjunction-alert/ConjunctionAlertPage';
 import { EventAlertPublish } from '@/components/event-alert-edit/EventAlertPublish';
 import NotificationBanner from '@/ui/notification-banner/notification-banner';
+import type { ConjunctionAlertEditFormValues } from '@/utils/alertEditForm';
 import { isAgencyApproverOrSuperuser } from '@/utils/Roles';
 
 type PageProps = {
   params: Promise<{ shortId: string }>;
-  searchParams: Promise<TypeUniqueEventUpdateTextFieldsIn>;
+  searchParams: Promise<ConjunctionAlertEditFormValues>;
 };
 
 export async function generateMetadata(props: PageProps) {

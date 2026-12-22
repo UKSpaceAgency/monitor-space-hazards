@@ -14,11 +14,25 @@ import { ConjunctionAlertExecutiveSummaryTable } from './tables/ConjunctionAlert
 type ConjunctionAlertExecutiveSummaryProps = {
   report: TypeConjunctionReportOut;
   executiveSummaryComment?: string | null;
+  /** Preview-only: Level 1 override shown with an explicit label. */
+  executiveSummaryCommentLevel1?: string | null;
+  /** Preview-only: Level 2 override shown with an explicit label. */
+  executiveSummaryCommentLevel2?: string | null;
   manoeuvreComment?: string | null;
+  /** Preview-only: label the default / L1 / L2 executive summary blocks. */
+  isPreview?: boolean;
   isClosed?: boolean;
 };
 
-const ConjunctionAlertExecutiveSummary = async ({ report, executiveSummaryComment, manoeuvreComment, isClosed }: ConjunctionAlertExecutiveSummaryProps) => {
+const ConjunctionAlertExecutiveSummary = async ({
+  report,
+  executiveSummaryComment,
+  executiveSummaryCommentLevel1,
+  executiveSummaryCommentLevel2,
+  manoeuvreComment,
+  isPreview = false,
+  isClosed,
+}: ConjunctionAlertExecutiveSummaryProps) => {
   const t = await getTranslations('Conjunction_alert.Executive_summary');
 
   const contentVariables: RichTranslationValues = {
@@ -46,9 +60,38 @@ const ConjunctionAlertExecutiveSummary = async ({ report, executiveSummaryCommen
               {t.rich('content', contentVariables)}
             </p>
           )}
-      <Markdown>
-        {executiveSummaryComment}
-      </Markdown>
+      {executiveSummaryComment && (
+        isPreview
+          ? (
+              <div>
+                <h3 className="govuk-heading-s">{t('default_label')}</h3>
+                <Markdown>
+                  {executiveSummaryComment}
+                </Markdown>
+              </div>
+            )
+          : (
+              <Markdown>
+                {executiveSummaryComment}
+              </Markdown>
+            )
+      )}
+      {executiveSummaryCommentLevel1 && (
+        <div className="mt-4">
+          <h3 className="govuk-heading-s">{t('level_1_label')}</h3>
+          <Markdown>
+            {executiveSummaryCommentLevel1}
+          </Markdown>
+        </div>
+      )}
+      {executiveSummaryCommentLevel2 && (
+        <div className="mt-4">
+          <h3 className="govuk-heading-s">{t('level_2_label')}</h3>
+          <Markdown>
+            {executiveSummaryCommentLevel2}
+          </Markdown>
+        </div>
+      )}
       <ConjunctionAlertExecutiveSummaryTable report={report} manoeuvreComment={manoeuvreComment} />
       {t.rich('see_further_information', { link: chunks => <a href="#further_information" className="govuk-link">{chunks}</a> })}
     </div>

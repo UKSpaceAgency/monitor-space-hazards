@@ -11,7 +11,7 @@ import { OrganisationUsers } from '@/components/account/organisations/organisati
 import Button from '@/ui/button/button';
 import ButtonGroup from '@/ui/button-group/button-group';
 import Spinner from '@/ui/spinner/spinner';
-import { isAgencyApproverOrSuperuser, isOrgAdmin } from '@/utils/Roles';
+import { isAgencyApprover, isOrgAdmin } from '@/utils/Roles';
 
 export async function generateMetadata({
   params,
@@ -38,7 +38,7 @@ export default async function OrganisationPage({
 
   const session = await getSession();
 
-  const orgAdmin = !isAgencyApproverOrSuperuser(session?.user.role);
+  const orgAdmin = !isAgencyApprover(session?.user.role);
 
   if (!isOrgAdmin(session?.user.role)) {
     return notFound();

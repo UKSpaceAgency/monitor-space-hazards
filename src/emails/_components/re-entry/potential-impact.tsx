@@ -23,8 +23,8 @@ const formatProbability = (value: number | null | undefined) =>
   value ? roundedPercent(value) : '-';
 
 /** Wide enough for labels like "South Georgia and the South Sandwich Islands". */
-const FIRST_COLUMN_WIDTH = '58%';
-const OTHER_COLUMN_WIDTH = '21%';
+const FIRST_COLUMN_WIDTH = '50%';
+const OTHER_COLUMN_WIDTH = '25%';
 
 const GROUPS: Record<
   ReentryLocationGroup,
@@ -85,7 +85,7 @@ export const ReentryPotentialImpact = ({ report, group }: ReentryPotentialImpact
                 <Row className="!w-full">
                   <Column
                     className="px-2 py-1 text-sm font-bold align-top"
-                    style={{ width: FIRST_COLUMN_WIDTH, whiteSpace: 'nowrap' }}
+                    style={{ width: FIRST_COLUMN_WIDTH }}
                   >
                     {t('location')}
                   </Column>
@@ -112,7 +112,7 @@ export const ReentryPotentialImpact = ({ report, group }: ReentryPotentialImpact
                   >
                     <Column
                       className="px-2 py-1 text-sm font-bold align-top"
-                      style={{ width: FIRST_COLUMN_WIDTH, whiteSpace: 'nowrap' }}
+                      style={{ width: FIRST_COLUMN_WIDTH }}
                     >
                       {location.name}
                     </Column>

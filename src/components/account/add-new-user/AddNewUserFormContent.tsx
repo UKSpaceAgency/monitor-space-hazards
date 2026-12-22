@@ -12,7 +12,7 @@ import Fieldset from '@/ui/fieldset/fieldset';
 import Input from '@/ui/input/input';
 import Radios from '@/ui/radios/radios';
 import Select from '@/ui/select/select';
-import { AccountType, isAgencyApproverOrSuperuser, UserRoles } from '@/utils/Roles';
+import { AccountType, isAgencyApprover, UserRoles } from '@/utils/Roles';
 import type { AddNewUserSchema } from '@/validations/addNewUserSchema';
 
 type AddNewUserFormContentProps = {
@@ -28,7 +28,7 @@ const AddNewUserFormContent = ({ organizations, isSubmitting, register, role, er
 
   return (
     <div>
-      {isAgencyApproverOrSuperuser(role) && (
+      {isAgencyApprover(role) && (
         <Select
           label={t('organization_id')}
           {...register('organization_id')}
