@@ -15,7 +15,8 @@ export const Header = ({ title, subtitle, withPlaceholders }: HeaderProps) => {
       <OfficialSensitive />
       <Section className="pb-4 !w-full">
         <Img
-          src={withPlaceholders ? '{{NSPOC_LOGO.src}}' : 'https://www.dev.monitor-space-hazards.service.gov.uk/nspoclogo2.png'}
+          src={withPlaceholders ? '{{NSPOC_LOGO.src}}' : 'https://www.dev.monitor-space-hazards.service.gov.uk/nspoclogo-email.png'}
+          alt="National Space Operations Centre"
           width="160"
           height="74"
           className="w-[160px] h-[74px]"

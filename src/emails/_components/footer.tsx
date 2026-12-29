@@ -27,7 +27,7 @@ export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWar
   const contactLink = useMemo(() => {
     switch (eventType) {
       case 're-entry':
-        return `${env.NEXTAUTH_URL}/contact-analyst/re-entries`;
+        return `${env.NEXTAUTH_URL}/contact-analyst/reentries`;
       case 'fragmentation':
         return `${env.NEXTAUTH_URL}/contact-analyst/fragmentations`;
       default:
@@ -44,7 +44,7 @@ export const Footer = ({ withPlaceholders, isNotification, isShort, isReentryWar
       case 're-entry':
         return `${env.NEXTAUTH_URL}/re-entries/${shortId}/alert`;
       case 'fragmentation':
-        return `${env.NEXTAUTH_URL}/conjunctions/${shortId}`;
+        return `${env.NEXTAUTH_URL}/fragmentations/${shortId}`;
       default:
         return `${env.NEXTAUTH_URL}`;
     }
