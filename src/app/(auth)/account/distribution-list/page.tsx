@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { getAlerts } from '@/actions/getAlerts';
 import { getSession } from '@/actions/getSession';
 import { DistributionListAccordions } from '@/components/account/distribution-list/DistributionListAccordion';
-import { isAgencyApprover } from '@/utils/Roles';
+import { isAgencyApproverOrSuperuser } from '@/utils/Roles';
 
 export const metadata: Metadata = {
   title: 'View distribution lists',
@@ -15,7 +15,7 @@ export default async function DistributionListsPage() {
   const t = await getTranslations('Distribution_lists');
   const session = await getSession();
 
-  if (!isAgencyApprover(session?.user.role)) {
+  if (!isAgencyApproverOrSuperuser(session?.user.role)) {
     return notFound();
   }
 

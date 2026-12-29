@@ -12,7 +12,7 @@ import RichText from '@/components/RichText';
 import { TopNotificationBanner } from '@/components/TopNotificationBanner';
 import Button from '@/ui/button/button';
 import ButtonGroup from '@/ui/button-group/button-group';
-import { isAgencyApprover, isAgencyUser, isGovUser } from '@/utils/Roles';
+import { isAgencyApproverOrSuperuser, isAgencyUser, isGovUser } from '@/utils/Roles';
 import type { AddNewUserSchema } from '@/validations/addNewUserSchema';
 
 import { AddNewUserFormContent } from './AddNewUserFormContent';
@@ -90,7 +90,7 @@ const AddNewUserForm = ({ defaultValues, organizations, role }: AddNewUserFormPr
               </RichText>
             ) }
             <ButtonGroup>
-              {isAgencyApprover(role) && (
+              {isAgencyApproverOrSuperuser(role) && (
                 <Button ref={editSettingsButtonRef} as="link" href={`/account/alert-settings/${createdUser?.user_id}`} aria-label={t('success_message_edit_settings_button')}>
                   {t('success_message_edit_settings_button')}
                 </Button>

@@ -44,7 +44,7 @@ const LicenseInformationsTable = async ({ object, headerCellWidth }: LicenseInfo
   }, {
     header: t('License.organization_id'),
     accessorKey: 'organization_id',
-    renderCell: row => row.organization_id ? <Link className="govuk-link" href={`/organisations/${row.organization_id}`}>{row.organization_name}</Link> : '-',
+    renderCell: row => row.organization_id ? <Link className="govuk-link" href={`/organisations/${row.organization_id}`}>{row.organization_name || t('License.organization_id')}</Link> : '-',
   }];
 
   return <InformationsTable caption={t('License.caption')} headers={headers} rows={baseInformations} data={object} headerCellWidth={headerCellWidth} />;

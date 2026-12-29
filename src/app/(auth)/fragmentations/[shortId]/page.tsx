@@ -33,7 +33,7 @@ export default async function Fragmentation({
     <div>
       {isAgencyApproverOrSuperuser(session?.user.role) && (
         <NotificationBanner heading={t.rich('notification_banner', {
-          edit: chunks => <Link className="govuk-link" href={`/fragmentations/${shortId}//edit`}>{chunks}</Link>,
+          edit: chunks => <Link className="govuk-link" href={`/fragmentations/${shortId}/edit`}>{chunks}</Link>,
           send: chunks => <Link className="govuk-link" href={`/fragmentations/${shortId}/send-alert`}>{chunks}</Link>,
         })}
         />

@@ -22,6 +22,12 @@ type PageProps = {
 export async function generateMetadata({
   params,
 }: PageProps) {
+  const session = await getSession();
+
+  if (isInternationalUser(session?.user.role)) {
+    return {};
+  }
+
   const { shortId } = await params;
   const event = await getConjunctionEventsSatelliteEventShortId(shortId);
   return {
@@ -34,15 +40,16 @@ export default async function ConjunctionPage({
 }: PageProps) {
   const t = await getTranslations('Conjunction');
   const session = await getSession();
+
+  if (isInternationalUser(session?.user.role)) {
+    return notFound();
+  }
+
   const { shortId } = await params;
   const { primary_object, secondary_object } = await getConjunctionEventsSatelliteEventShortId(shortId);
   const { event, spacetrack, uksa } = await getConjunctionEvent({ eventId: shortId });
   const reports = await getConjunctionReports({ shortId });
   const isSpecial = event.primary_object_cdm_type === 'Special owner/operator ephemeris';
-
-  if (isInternationalUser(session?.user.role)) {
-    notFound();
-  }
 
   return (
     <>

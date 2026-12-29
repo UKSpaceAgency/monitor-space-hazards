@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import type { TypeAlertSettingsIn } from '@/__generated__/data-contracts';
+import { getSession } from '@/actions/getSession';
 import { getUsersMe } from '@/actions/getUsersMe';
 import { getUsersMeAlertSettings } from '@/actions/getUsersMeAlertSettings';
 import { postMeAlertSettings } from '@/actions/postMeAlertSettings';
@@ -14,11 +15,17 @@ export const metadata: Metadata = {
 };
 
 export default async function AlertSettingsPage() {
+  const session = await getSession();
+
+  if (!session?.user || isSatteliteUser(session.user.role)) {
+    return notFound();
+  }
+
   const user = await getUsersMe();
   const alertSettings = await getUsersMeAlertSettings();
 
-  if (isSatteliteUser(user.role) || !user.id) {
-    notFound();
+  if (!user.id) {
+    return notFound();
   }
 
   const defaultValues: AlertSettingsSchema = {

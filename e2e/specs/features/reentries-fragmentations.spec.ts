@@ -78,7 +78,7 @@ test.describe('re-entry alert pages (viewed, never saved or sent)', () => {
 
   test('edit alert form shows its fields', async ({ page }) => {
     await openPage(page, `/re-entries/${testData().reentry}/alert/edit`);
-    for (const name of ['executive_summary_comment', 'immediate_response_comment', 'press_attention_comment']) {
+    for (const name of ['closed_comment', 'executive_summary_comment', 'executive_summary_comment_level_1', 'executive_summary_comment_level_2', 'damages_liability_comment', 'uk_response_comment', 'press_attention_comment']) {
       await expect(page.locator(`textarea[name="${name}"]`)).toBeVisible();
     }
 

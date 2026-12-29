@@ -101,7 +101,7 @@ export const PAGE_RULES: PageRule[] = [
   { path: '/account/alert-settings', heading: /Edit your communication settings/i, allowed: r => !isSatteliteUser(r) },
   { path: '/account/add-new-user', heading: /Add a new user/i, allowed: isOrgAdmin },
   { path: '/account/organisations', heading: /^Organisations$/i, allowed: isAgencyApprover },
-  { path: '/account/distribution-list', heading: /View distribution lists/i, allowed: isAgencyApprover },
+  { path: '/account/distribution-list', heading: /View distribution lists/i, allowed: isAgencyApproverOrSuperuser },
   { path: '/account/incident-banner', heading: /Manage incident banners/i, allowed: isSuperAdmin },
   { path: '/account/incident-banner/schedule', heading: /Manage incident banners/i, allowed: isSuperAdmin },
   { path: '/account/analysis-upload-log', heading: /NSpOC analysis uploads/i, allowed: isAnalysist },

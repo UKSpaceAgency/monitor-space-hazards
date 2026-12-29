@@ -1,6 +1,5 @@
 import '@/styles/globals.scss';
 
-import { GoogleAnalytics } from '@next/third-parties/google';
 import pick from 'lodash/pick';
 import type { Metadata } from 'next';
 import { SessionProvider } from 'next-auth/react';
@@ -13,6 +12,7 @@ import { getIncidentBanners } from '@/actions/getIncidentBanners';
 import { getSession } from '@/actions/getSession';
 import { AuthSessionGuard } from '@/components/AuthSessionGuard';
 import { BaseTemplate } from '@/templates/BaseTemplate';
+import { GoogleAnalyticsConsent } from '@/ui/cookies/GoogleAnalyticsConsent';
 import { AppConfig } from '@/utils/AppConfig';
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className="font-sans govuk-template--rebranded">
       <body className="govuk-template__body" suppressHydrationWarning>
-        {process.env.NEXT_PUBLIC_PUBLIC_GA && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_PUBLIC_GA} />}
+        {process.env.NEXT_PUBLIC_PUBLIC_GA && <GoogleAnalyticsConsent gaId={process.env.NEXT_PUBLIC_PUBLIC_GA} />}
         <NextIntlClientProvider messages={pick(messages, ['Tables', 'Template', 'Forms', 'Common', 'OverflightMap', 'Charts'])}>
           <SessionProvider refetchInterval={5 * 60} refetchOnWindowFocus>
             <AuthSessionGuard />

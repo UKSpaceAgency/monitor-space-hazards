@@ -15,6 +15,12 @@ type PageProps = {
 export async function generateMetadata({
   params,
 }: PageProps) {
+  const session = await getSession();
+
+  if (!isAgencyApproverOrSuperuser(session?.user.role)) {
+    return {};
+  }
+
   const t = await getTranslations('Fragmentation_alert_edit');
   const { shortId } = await params;
   const event = await getFragmentationEvent(shortId);
@@ -27,15 +33,19 @@ export async function generateMetadata({
 export default async function FragmentationAlertEdit({
   params,
 }: PageProps) {
+  const session = await getSession();
+
+  if (!isAgencyApproverOrSuperuser(session?.user.role)) {
+    return notFound();
+  }
+
   const t = await getTranslations('Fragmentation_alert_edit');
   const { shortId } = await params;
-
-  const session = await getSession();
 
   const event = await getFragmentationEvent(shortId);
   const report = await getFragmentationReportsLatest(shortId);
 
-  if (!isAgencyApproverOrSuperuser(session?.user.role) || !report) {
+  if (!report) {
     return notFound();
   }
 

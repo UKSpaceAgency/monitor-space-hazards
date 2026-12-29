@@ -7,7 +7,7 @@ import { getSession } from '@/actions/getSession';
 import { getUsersById } from '@/actions/getUserById';
 import { patchAlertsUserUserId } from '@/actions/patchAlertsUserUserId';
 import { AlertSettingsForm } from '@/components/account/alert-settings/AlertSettingsForm';
-import { isAgencyApprover } from '@/utils/Roles';
+import { isAgencyApproverOrSuperuser } from '@/utils/Roles';
 import type { AlertSettingsSchema } from '@/validations/alertSettingsSchema';
 
 export const metadata: Metadata = {
@@ -22,12 +22,13 @@ export default async function EditUserAlertSettingsPage({
   const { id } = await params;
 
   const session = await getSession();
+
+  if (!isAgencyApproverOrSuperuser(session?.user.role)) {
+    return notFound();
+  }
+
   const alertSettings = await getAlertsUserUserId(id);
   const user = await getUsersById(id);
-
-  if (!isAgencyApprover(session?.user.role)) {
-    notFound();
-  }
 
   const defaultValues: AlertSettingsSchema = {
     conjunctionAlerts: alertSettings.conjunction_alert_settings?.chosen_options || [],

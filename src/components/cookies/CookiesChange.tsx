@@ -8,9 +8,10 @@ import Button from '@/ui/button/button';
 import NotificationBanner from '@/ui/notification-banner/notification-banner';
 import Radios from '@/ui/radios/radios';
 import Spinner from '@/ui/spinner/spinner';
-import { getLocalStorage, setLocalStorage } from '@/utils/Storage';
+import type { CookieConsent } from '@/utils/CookieConsent';
+import { getStoredCookieConsent, saveCookieConsent } from '@/utils/CookieConsent';
 
-type CookieConsentType = 'granted' | 'denied' | undefined;
+type CookieConsentType = CookieConsent | undefined;
 
 const CookiesChange = () => {
   const t = useTranslations('Forms.Cookies');
@@ -20,11 +21,11 @@ const CookiesChange = () => {
   const [isLoading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedCookieConsent = getLocalStorage('cookie_consent', null);
-    setCookieConsent(storedCookieConsent);
+    const storedCookieConsent = getStoredCookieConsent();
+    setCookieConsent(storedCookieConsent ?? undefined);
 
     setLoading(false);
-  }, [setCookieConsent]);
+  }, []);
 
   const onChangeHandler = (e: SyntheticEvent<HTMLInputElement>) => {
     setSuccess(false);
@@ -32,11 +33,9 @@ const CookiesChange = () => {
   };
 
   const saveCookieSettings = () => {
-    // gaEvent({
-    // analytics_storage: cookieConsent
-    // })
-
-    setLocalStorage('cookie_consent', cookieConsent);
+    if (cookieConsent) {
+      saveCookieConsent(cookieConsent);
+    }
     setSuccess(true);
   };
 

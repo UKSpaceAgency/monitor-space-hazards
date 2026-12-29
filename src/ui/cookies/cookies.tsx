@@ -3,30 +3,28 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-import { getLocalStorage, setLocalStorage } from '@/utils/Storage';
+import type { CookieConsent } from '@/utils/CookieConsent';
+import { getStoredCookieConsent, saveCookieConsent } from '@/utils/CookieConsent';
 
 import CookieBanner from '../cookie-banner/cookie-banner';
 
 export function Cookies() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [cookieConsent, setCookieConsent] = useState<
-    'granted' | 'denied' | undefined
+    CookieConsent | null | undefined
   >();
 
   useEffect(() => {
-    const storedCookieConsent = getLocalStorage('cookie_consent', null);
+    const storedCookieConsent = getStoredCookieConsent();
     if (!storedCookieConsent) {
       setIsOpen(true);
     }
     setCookieConsent(storedCookieConsent);
-  }, [setCookieConsent]);
+  }, []);
 
   useEffect(() => {
-    if (cookieConsent && window && window.gtag) {
-      window.gtag('consent', 'update', {
-        analytics_storage: cookieConsent,
-      });
-      setLocalStorage('cookie_consent', cookieConsent);
+    if (cookieConsent) {
+      saveCookieConsent(cookieConsent);
     }
   }, [cookieConsent]);
 
