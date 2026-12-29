@@ -6,6 +6,7 @@ export const Markdown = (props: MarkdownProps) => {
     <MarkdownEmail
       markdownCustomStyles={{
         p: {
+          color: '#0b0c0c',
           fontSize: '14px',
           lineHeight: '20px',
           marginTop: '0',

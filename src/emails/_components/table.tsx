@@ -50,6 +50,7 @@ export const Table = ({ data, striped, ...props }: TableProps) => {
                   'text-left': !isRisk,
                 })}
                 style={{
+                  color: '#0b0c0c',
                   ...riskStyle,
                   width,
                 }}

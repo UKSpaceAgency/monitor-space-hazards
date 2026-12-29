@@ -1,8 +1,11 @@
 import { Section } from '@react-email/components';
 
 /**
- * Horizontal rule that stays ~1px in Outlook (Word engine).
- * Prefer border over background + &nbsp; height, which Outlook expands.
+ * Horizontal rule that stays ~1px in Outlook (Word engine) and keeps its colour
+ * when mobile clients force dark mode.
+ *
+ * The gradient is intentional: some clients leave background images alone while
+ * recolouring plain background colours.
  */
 export const Separator = () => {
   return (
@@ -13,19 +16,23 @@ export const Separator = () => {
         cellPadding={0}
         cellSpacing={0}
         role="presentation"
-        style={{ borderCollapse: 'collapse', borderSpacing: 0 }}
+        style={{ borderCollapse: 'collapse', borderSpacing: 0, width: '100%' }}
       >
         <tbody>
           <tr>
             <td
+              width="100%"
               height={1}
               style={{
-                borderBottom: '1px solid #00b0ea',
+                backgroundColor: '#00b0ea',
+                backgroundImage: 'linear-gradient(#00b0ea, #00b0ea)',
+                width: '100%',
+                height: '1px',
+                maxHeight: '1px',
                 fontSize: '1px',
                 lineHeight: '1px',
-                height: '1px',
-                // Outlook/Word: keep the cell at the declared line-height
                 msoLineHeightRule: 'exactly',
+                padding: 0,
               } as React.CSSProperties}
             >
               &nbsp;

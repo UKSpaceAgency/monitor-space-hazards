@@ -82,11 +82,19 @@ export function Layout({ title, subtitle, withPlaceholders, children, isNotifica
     >
       <Html>
         <Head>
-          <meta name="color-scheme" content="light" />
-          <meta name="supported-color-schemes" content="light" />
+          <meta name="color-scheme" content="light only" />
+          <meta name="supported-color-schemes" content="light only" />
+          <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no" />
         </Head>
-        <Body className="bg-white font-sans p-2">
-          <Container className="mx-auto" width="680" style={{ width: '680px', maxWidth: '680px' }}>
+        <Body
+          className="bg-white font-sans p-2"
+          style={{ backgroundColor: '#ffffff', color: '#0b0c0c' }}
+        >
+          <Container
+            className="mx-auto"
+            width="680"
+            style={{ width: '680px', maxWidth: '680px', backgroundColor: '#ffffff', color: '#0b0c0c' }}
+          >
             <Header
               title={title}
               subtitle={subtitle}
