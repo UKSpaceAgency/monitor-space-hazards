@@ -3,41 +3,18 @@
 import type { TypeEventHighestImpact, TypeReentryEventReportOut } from '@/__generated__/data-contracts';
 import { dayjs, FORMAT_DATE_TIME_FULL_MONTH } from '@/libs/Dayjs';
 import type { TranslatedColumnDef } from '@/types';
-import Tag from '@/ui/tag/tag';
-import { isClosedownAlertType } from '@/utils/AlertType';
 import { formatNumber } from '@/utils/Math';
 import { getReentryFragmentsRisk } from '@/utils/ReentryRisk';
 import { renderRiskTag } from '@/utils/Tags';
 
-import { ReentryReportDownloadButton } from './ReentryReportDownloadButton';
+import { ReentryAlertHistoryReportCell } from './ReentryAlertHistoryReportCell';
 
 export const reentryAlertHistoryColumns: TranslatedColumnDef<TypeReentryEventReportOut>[] = [
   {
     header: 'Reentry_alert_history.report_number',
     id: 'report_number',
     enableSorting: false,
-    cell: ({ row }) => {
-      const { id, report_number, short_id, download_url, file_name } = row.original;
-      const report = `Report ${report_number}`;
-      const isClosed = isClosedownAlertType(row.original.alert_type);
-
-      return (
-        <>
-          {download_url && id
-            ? (
-                <ReentryReportDownloadButton
-                  id={id}
-                  fileName={file_name ?? `${short_id}-report-${report_number}.json`}
-                  shortId={short_id}
-                  report={report}
-                />
-              )
-            : report}
-          {`\n`}
-          {isClosed && <Tag className="text-sm mt-2 ml-6">Closed</Tag>}
-        </>
-      );
-    },
+    cell: ({ row }) => <ReentryAlertHistoryReportCell report={row.original} />,
   },
   {
     header: 'Reentry_alert_history.report_time',

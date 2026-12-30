@@ -316,6 +316,23 @@ const generatePdfContent = (node: Element) => {
   return content;
 };
 
+const waitForPdfReady = async (timeoutMs = 15000) => {
+  const map = document.querySelector('[data-type="map"]');
+  if (!map) {
+    return;
+  }
+
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    const canvas = map.querySelector('.mapboxgl-canvas') as HTMLCanvasElement | null;
+    if (canvas && canvas.width > 0 && canvas.height > 0) {
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      return;
+    }
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+};
+
 export const generatePdfSections = () => {
   const exportables = document.querySelectorAll('[data-pdf]');
 
@@ -335,3 +352,5 @@ export const generatePdfSections = () => {
 
   return sections;
 };
+
+export { waitForPdfReady };

@@ -4,7 +4,7 @@ import { usePDF } from '@react-pdf/renderer';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
-import { generatePdfSections } from '@/libs/Pdf';
+import { generatePdfSections, waitForPdfReady } from '@/libs/Pdf';
 import { PdfTemplate } from '@/templates/PdfTemplate';
 import Button from '@/ui/button/button';
 
@@ -13,8 +13,9 @@ const PdfDownloadButton = ({ title, subtitle }: { title: string; subtitle?: stri
   const [downloading, setDownloading] = useState(false);
   const [instance, update] = usePDF({ document: <PdfTemplate title={title} subtitle={subtitle} sections={[]} /> });
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     setDownloading(true);
+    await waitForPdfReady();
     update(<PdfTemplate title={title} subtitle={subtitle} sections={generatePdfSections()} />);
   };
 

@@ -76,6 +76,26 @@ test.describe('re-entry alert pages (viewed, never saved or sent)', () => {
     await expect(page.locator('main h1')).toHaveText(/Re-entry alert for|Re-entry event for/);
   });
 
+  test('event history opens a previous report snapshot', async ({ page }) => {
+    const id = testData().reentryWithAlert;
+
+    test.skip(!id, 'no re-entry alerts on this environment');
+
+    await openPage(page, `/re-entries/${id}/alert`);
+    await page.getByRole('button', { name: /Re-entry event history/ }).first().click();
+
+    const reportLink = page.locator(`main a[href*="/re-entries/${id}/alert/reports/"]`).first();
+
+    await expect(reportLink).toBeVisible();
+
+    await reportLink.click();
+
+    await expect(page).toHaveURL(new RegExp(`/re-entries/${id}/alert/reports/\\d+$`));
+    await expect(page.locator('main h1')).toHaveText(/Re-entry alert for/);
+    await expect(page.getByText(/You are viewing report \d+ as it was uploaded/)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'View the current alert' })).toBeVisible();
+  });
+
   test('edit alert form shows its fields', async ({ page }) => {
     await openPage(page, `/re-entries/${testData().reentry}/alert/edit`);
     for (const name of ['executive_summary_comment', 'immediate_response_comment', 'press_attention_comment']) {

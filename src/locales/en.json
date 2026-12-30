@@ -983,8 +983,6 @@
     "pdf_title_closed": "Re-entry alert for {objectName} - Report {reportNumber} (Closed)",
     "report_info": "<p><bold>Report {number}</bold> updated on {time} UTC</p>",
     "report_snapshot_banner": "You are viewing report {number} as it was uploaded. Changes made later using ‘edit this report’ are not shown. <current>View the current alert</current>.",
-    "download_report_pdf": "Download as PDF",
-    "download_report_pdf_label": "Download {shortId} Report {number} as PDF",
     "accordion": {
       "event_details": "Event details",
       "additional_object_details": "Additional object and orbit details",
@@ -2369,6 +2367,7 @@
     "preview": "Final preview",
     "probability-evolution": "Evolution of collision probability",
     "re-entries": "Re-entries",
+    "reports": "Reports",
     "review": "Review",
     "satellites": "UK-licensed satellites",
     "send": "Message send",
