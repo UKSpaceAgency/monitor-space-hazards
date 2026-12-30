@@ -60,7 +60,6 @@ describe('reentryReportSnapshot', () => {
 
   it('builds the snapshot path', () => {
     expect(reentryReportSnapshotPath('RE26-0001', 2)).toBe('/re-entries/RE26-0001/alert/reports/2');
-    expect(reentryReportSnapshotPath('RE26-0001', 2, { downloadPdf: true })).toBe('/re-entries/RE26-0001/alert/reports/2?download=pdf');
   });
 
   it('overlays uploaded report data and drops later event edits', () => {

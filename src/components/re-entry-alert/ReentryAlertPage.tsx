@@ -28,10 +28,9 @@ type ReentryAlertPageProps = {
   reportNumber?: number;
   searchParams?: ReentryAlertEditFormValues;
   footer?: ReactNode;
-  autoDownloadPdf?: boolean;
 };
 
-const ReentryAlertPage = async ({ shortId, reportNumber, searchParams, footer, autoDownloadPdf = false }: ReentryAlertPageProps) => {
+const ReentryAlertPage = async ({ shortId, reportNumber, searchParams, footer }: ReentryAlertPageProps) => {
   const t = await getTranslations('Reentry_alert');
   const event = await getReentryEvent(shortId);
   const reports = await getReentryReports({ shortId });
@@ -154,7 +153,7 @@ const ReentryAlertPage = async ({ shortId, reportNumber, searchParams, footer, a
         searchParams={isSnapshot ? undefined : searchParams}
         isClosed={isClosed}
       />
-      {footer || <ReentryAlertButtons pdfTitle={pdfTitle} pdfSubtitle={closedComment ?? undefined} autoDownloadPdf={autoDownloadPdf} />}
+      {footer || <ReentryAlertButtons pdfTitle={pdfTitle} pdfSubtitle={closedComment ?? undefined} />}
     </div>
   );
 };

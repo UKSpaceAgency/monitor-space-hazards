@@ -8,7 +8,6 @@ import { isSatteliteUser } from '@/utils/Roles';
 
 type PageProps = {
   params: Promise<{ shortId: string; reportNumber: string }>;
-  searchParams?: Promise<{ download?: string }>;
 };
 
 const parseReportNumber = (value: string) => {
@@ -38,13 +37,11 @@ export async function generateMetadata({
 
 export default async function ReentryAlertReportSnapshot({
   params,
-  searchParams,
 }: PageProps) {
   const session = await getSession();
   const role = session?.user.role;
   const { shortId, reportNumber: reportNumberParam } = await params;
   const reportNumber = parseReportNumber(reportNumberParam);
-  const download = (await searchParams)?.download;
 
   if (isSatteliteUser(role)) {
     return redirect(`/re-entries/${shortId}`);
@@ -54,11 +51,5 @@ export default async function ReentryAlertReportSnapshot({
     notFound();
   }
 
-  return (
-    <ReentryAlertPage
-      shortId={shortId}
-      reportNumber={reportNumber}
-      autoDownloadPdf={download === 'pdf'}
-    />
-  );
+  return <ReentryAlertPage shortId={shortId} reportNumber={reportNumber} />;
 }
