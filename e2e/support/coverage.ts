@@ -29,6 +29,7 @@ export const TESTED_ELSEWHERE: Record<string, string> = {
   '/conjunctions/[shortId]/alert/edit': 'specs/features/conjunctions.spec.ts',
   '/conjunctions/[shortId]/alert/send-alert': 'specs/features/conjunctions.spec.ts',
   '/re-entries/[shortId]/alert': 'specs/features/reentries-fragmentations.spec.ts',
+  '/re-entries/[shortId]/alert/reports/[reportNumber]': 'specs/features/reentries-fragmentations.spec.ts',
   '/re-entries/[shortId]/alert/send-alert': 'specs/features/reentries-fragmentations.spec.ts',
   '/page/[slug]': 'specs/features/home-performance.spec.ts',
 };

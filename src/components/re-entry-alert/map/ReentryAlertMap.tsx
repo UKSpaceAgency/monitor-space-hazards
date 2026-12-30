@@ -11,6 +11,7 @@ import Map, { Layer, Source } from 'react-map-gl';
 import type { TypeTIPOut } from '@/__generated__/data-contracts';
 import { env } from '@/libs/Env';
 import Details from '@/ui/details/details';
+import type { ReentryMapCollections } from '@/utils/reentryMapGeojson';
 import { RegionsEnum } from '@/utils/Regions';
 
 import { ReentryAlertAreasOfInterest } from './ReentryAlertAreasOfInterest';
@@ -47,9 +48,10 @@ type ReentryAlertMapProps = {
   detailsContent?: ReactNode;
   isClosed?: boolean;
   tip?: TypeTIPOut;
+  mapCollections?: ReentryMapCollections | null;
 };
 
-const ReentryAlertMap = ({ reentryId, reportId, overflightTime, detailsTitle, detailsContent, isClosed, tip }: ReentryAlertMapProps) => {
+const ReentryAlertMap = ({ reentryId, reportId, overflightTime, detailsTitle, detailsContent, isClosed, tip, mapCollections }: ReentryAlertMapProps) => {
   const t = useTranslations('OverflightMap.overflights');
   const mapRef = useRef<MapRef | null>(null);
   const [mapType, setMapType] = useState<MapTypes>(MapTypes.streets);
@@ -166,32 +168,52 @@ const ReentryAlertMap = ({ reentryId, reportId, overflightTime, detailsTitle, de
                       <Layer {...regionLayer(region)} slot="bottom" />
                     </Source>
                   ))}
-              {sourceUrl && flightpaths.map(index => (
-                <Source
-                  key={`FLIGHTPATH-${index}`}
-                  id={`FLIGHTPATH-${index}`}
-                  type="geojson"
-                  data={`${sourceUrl}/${reportId}-overflight_features_${index}.geojson`}
-                >
-                  <Layer
-                    {...flightpathStyle(index, types.includes('FLIGHTPATH') && flightpaths.includes(index))}
-                    slot="middle"
-                  />
-                </Source>
-              ))}
-              {sourceUrl && flightpaths.map(index => (
-                <Source
-                  key={`FRAGMENT-${index}`}
-                  id={`FRAGMENT-${index}`}
-                  type="geojson"
-                  data={`${sourceUrl}/${reportId}-fragment_features_${index}.geojson`}
-                >
-                  <Layer
-                    {...fragmentsCircleStyle(index, types.includes('FRAGMENT') && flightpaths.includes(index))}
-                    slot="middle"
-                  />
-                </Source>
-              ))}
+              {flightpaths.map((index) => {
+                const collection = mapCollections
+                  ? (mapCollections.flightpaths[index] ?? { type: 'FeatureCollection' as const, features: [] })
+                  : null;
+                const data = collection ?? (sourceUrl ? `${sourceUrl}/${reportId}-overflight_features_${index}.geojson` : null);
+                if (!data) {
+                  return null;
+                }
+
+                return (
+                  <Source
+                    key={`FLIGHTPATH-${index}`}
+                    id={`FLIGHTPATH-${index}`}
+                    type="geojson"
+                    data={data}
+                  >
+                    <Layer
+                      {...flightpathStyle(index, types.includes('FLIGHTPATH') && flightpaths.includes(index))}
+                      slot="middle"
+                    />
+                  </Source>
+                );
+              })}
+              {flightpaths.map((index) => {
+                const collection = mapCollections
+                  ? (mapCollections.fragments[index] ?? { type: 'FeatureCollection' as const, features: [] })
+                  : null;
+                const data = collection ?? (sourceUrl ? `${sourceUrl}/${reportId}-fragment_features_${index}.geojson` : null);
+                if (!data) {
+                  return null;
+                }
+
+                return (
+                  <Source
+                    key={`FRAGMENT-${index}`}
+                    id={`FRAGMENT-${index}`}
+                    type="geojson"
+                    data={data}
+                  >
+                    <Layer
+                      {...fragmentsCircleStyle(index, types.includes('FRAGMENT') && flightpaths.includes(index))}
+                      slot="middle"
+                    />
+                  </Source>
+                );
+              })}
             </>
           )}
           {hoverInfo && (
