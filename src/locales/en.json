@@ -985,6 +985,8 @@
     "report_snapshot_banner": "You are viewing report {number} as it was uploaded. Changes made later using ‘edit this report’ are not shown. <current>View the current alert</current>.",
     "download_report_pdf": "Download as PDF",
     "download_report_pdf_label": "Download {shortId} Report {number} as PDF",
+    "view_report": "View report",
+    "download_report_json": "Download JSON",
     "accordion": {
       "event_details": "Event details",
       "additional_object_details": "Additional object and orbit details",

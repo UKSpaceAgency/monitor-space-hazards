@@ -11,9 +11,10 @@ type ReentryReportDownloadButtonProps = {
   fileName: string;
   shortId: string;
   report: string;
+  label?: string;
 };
 
-const ReentryReportDownloadButton = ({ id, fileName, shortId, report }: ReentryReportDownloadButtonProps) => {
+const ReentryReportDownloadButton = ({ id, fileName, shortId, report, label }: ReentryReportDownloadButtonProps) => {
   const [downloading, setDownloading] = useState(false);
 
   const handleDownload = async () => {
@@ -42,9 +43,13 @@ const ReentryReportDownloadButton = ({ id, fileName, shortId, report }: ReentryR
     >
       {downloading ? <Loading03Icon className="animate-spin" /> : <Download04Icon />}
       <span className="text-left">
-        {shortId}
-        <br />
-        {report}
+        {label ?? (
+          <>
+            {shortId}
+            <br />
+            {report}
+          </>
+        )}
       </span>
     </button>
   );

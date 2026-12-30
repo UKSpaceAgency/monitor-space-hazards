@@ -84,13 +84,16 @@ test.describe('re-entry alert pages (viewed, never saved or sent)', () => {
     await openPage(page, `/re-entries/${id}/alert`);
     await page.getByRole('button', { name: /Re-entry event history/ }).first().click();
 
-    const reportLink = page.locator(`main a[href*="/re-entries/${id}/alert/reports/"]`).first();
+    const pdfLink = page.getByRole('link', { name: /Download .+ Report \d+ as PDF/ }).first();
+    const reportLink = page.getByRole('link', { name: 'View report' }).first();
 
+    await expect(pdfLink).toBeVisible();
+    await expect(pdfLink).toHaveAttribute('href', new RegExp(`/re-entries/${id}/alert/reports/\\d+\\?download=pdf`));
     await expect(reportLink).toBeVisible();
 
     await reportLink.click();
 
-    await expect(page).toHaveURL(new RegExp(`/re-entries/${id}/alert/reports/\\d+`));
+    await expect(page).toHaveURL(new RegExp(`/re-entries/${id}/alert/reports/\\d+$`));
     await expect(page.locator('main h1')).toHaveText(/Re-entry alert for/);
     await expect(page.getByText(/You are viewing report \d+ as it was uploaded/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'View the current alert' })).toBeVisible();

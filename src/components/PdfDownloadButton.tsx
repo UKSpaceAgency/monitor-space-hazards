@@ -2,21 +2,34 @@
 
 import { usePDF } from '@react-pdf/renderer';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { generatePdfSections } from '@/libs/Pdf';
+import { generatePdfSections, waitForPdfReady } from '@/libs/Pdf';
 import { PdfTemplate } from '@/templates/PdfTemplate';
 import Button from '@/ui/button/button';
 
-const PdfDownloadButton = ({ title, subtitle }: { title: string; subtitle?: string }) => {
+const PdfDownloadButton = ({
+  title,
+  subtitle,
+  autoDownload = false,
+}: {
+  title: string;
+  subtitle?: string;
+  autoDownload?: boolean;
+}) => {
   const tCommon = useTranslations('Common');
   const [downloading, setDownloading] = useState(false);
   const [instance, update] = usePDF({ document: <PdfTemplate title={title} subtitle={subtitle} sections={[]} /> });
+  const autoDownloadStarted = useRef(false);
 
-  const handleDownload = () => {
+  const handleDownload = useCallback(async () => {
+    if (downloading) {
+      return;
+    }
     setDownloading(true);
+    await waitForPdfReady();
     update(<PdfTemplate title={title} subtitle={subtitle} sections={generatePdfSections()} />);
-  };
+  }, [downloading, subtitle, title, update]);
 
   useEffect(() => {
     if (downloading && !instance.loading && instance.blob) {
@@ -38,8 +51,24 @@ const PdfDownloadButton = ({ title, subtitle }: { title: string; subtitle?: stri
         }
       }, 0);
       setDownloading(false);
+
+      if (autoDownload) {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get('download') === 'pdf') {
+          url.searchParams.delete('download');
+          window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        }
+      }
     }
-  }, [instance, downloading, title]);
+  }, [instance, downloading, title, autoDownload]);
+
+  useEffect(() => {
+    if (!autoDownload || !instance.url || autoDownloadStarted.current) {
+      return;
+    }
+    autoDownloadStarted.current = true;
+    void handleDownload();
+  }, [autoDownload, handleDownload, instance.url]);
 
   if (!instance.url) {
     return null;

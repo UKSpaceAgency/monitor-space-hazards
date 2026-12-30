@@ -90,8 +90,14 @@ const applyReentryReportSnapshot = (
   },
 });
 
-const reentryReportSnapshotPath = (shortId: string, reportNumber: number) =>
-  `/re-entries/${shortId}/alert/reports/${reportNumber}`;
+const reentryReportSnapshotPath = (
+  shortId: string,
+  reportNumber: number,
+  options?: { downloadPdf?: boolean },
+) => {
+  const path = `/re-entries/${shortId}/alert/reports/${reportNumber}`;
+  return options?.downloadPdf ? `${path}?download=pdf` : path;
+};
 
 export {
   applyReentryReportSnapshot,

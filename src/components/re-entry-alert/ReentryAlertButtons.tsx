@@ -13,14 +13,15 @@ const PdfDownloadButton = dynamic(() => import('../PdfDownloadButton').then(mod 
 type ReentryAlertButtonsProps = {
   pdfTitle: string;
   pdfSubtitle?: string;
+  autoDownloadPdf?: boolean;
 };
 
-const ReentryAlertButtons = ({ pdfTitle, pdfSubtitle }: ReentryAlertButtonsProps) => {
+const ReentryAlertButtons = ({ pdfTitle, pdfSubtitle, autoDownloadPdf = false }: ReentryAlertButtonsProps) => {
   const t = useTranslations('Common');
 
   return (
     <ButtonGroup>
-      <PdfDownloadButton title={pdfTitle} subtitle={pdfSubtitle} />
+      <PdfDownloadButton title={pdfTitle} subtitle={pdfSubtitle} autoDownload={autoDownloadPdf} />
       <Button as="link" href="/re-entries" variant="secondary" aria-label={t('return', { to: 'track re-entry events' })}>{t('return', { to: 'track re-entry events' })}</Button>
     </ButtonGroup>
   );
