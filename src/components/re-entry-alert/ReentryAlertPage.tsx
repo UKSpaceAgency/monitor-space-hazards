@@ -139,7 +139,7 @@ const ReentryAlertPage = async ({ shortId, reportNumber, searchParams, footer, a
           <ReentryAlertMapContainer
             reentryId={shortId}
             reportId={selectedReport.report_number.toString().padStart(3, '0')}
-            overflightTime={isSnapshot ? selectedReport.overflight_time : event.overflight_time}
+            overflightTime={(isSnapshot ? selectedReport.overflight_time : event.overflight_time) ?? []}
             tip={lastTip}
             isClosed={isClosed}
             mapCollections={mapCollections}
